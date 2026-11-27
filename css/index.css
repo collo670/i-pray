@@ -9,9 +9,13 @@
     /* Override Tailwind's default sans stack so utilities inherit the app font */
     --font-sans: 'Cormorant Garamond', Georgia, serif;
 
-    /* Blend of the index background gradient stops
-       (#035313 + #e7d7dc + #62acdd → #6f9d99) */
-    --index-blend: #6f9d99;
+    /* Index page background: slanted (135deg, top-left to bottom-right)
+       maroon #7c2133 -> sky blue #87ceeb -> the original green #035313 (the
+       green stop of the gradient this page started with, see
+       --primary-color above). Maroon and green each hold solid over their
+       corner (22%); the sky blue only peaks briefly in the middle, so it
+       fades away on both sides. */
+    --index-blend: linear-gradient(135deg, #7c2133 0%, #7c2133 22%, #87ceeb 50%, #035313 78%, #035313 100%);
 
     --surface-0: #f7faf9;
     --surface-1: #edf3f2;
@@ -125,9 +129,10 @@ body.page-index .text-xl { font-size: calc(1.35rem * var(--ipray-text-scale, 1))
 :root.dark .bg-gradient-vintage {
     background: linear-gradient(135deg, #0b1a10 0%, #1b1626 50%, #0f1a24 100%);
 }
-/* Index page only: paint the gradient on a fixed full-viewport layer so it
-   always covers the whole screen on mobile (dynamic address bars break 100vh,
-   and iOS Safari ignores background-attachment: fixed). */
+/* Index page only: paint the maroon/blue/green gradient (--index-blend) on a
+   fixed full-viewport layer so it always covers the whole screen on mobile
+   (dynamic address bars break 100vh, and iOS Safari ignores
+   background-attachment: fixed). */
 body.page-index.bg-gradient-vintage,
 :root.dark body.page-index.bg-gradient-vintage {
     background: transparent;
@@ -137,7 +142,7 @@ body.page-index::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: var(--primary-color);
+    background: var(--index-blend);
 }
 :root.dark body.page-index::before {
     background: linear-gradient(135deg, #0b1a10 0%, #1b1626 50%, #0f1a24 100%);
