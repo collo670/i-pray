@@ -1582,12 +1582,20 @@ body.prayer-topbar .nav-links a:focus-visible {
     flex-shrink: 0;
     width: var(--tile-icon);
     height: var(--tile-icon);
-    border-radius: 1rem;
+    border-radius: 50%;
+}
+
+#homeTiles .home-tile-icon {
+    background: var(--primary-color);
+}
+
+:root:not(.dark) #homeTiles .home-tile-icon {
+    background: var(--index-page-bg);
 }
 
 .home-tile-icon svg {
-    width: 55%;
-    height: 55%;
+    width: 62%;
+    height: 62%;
 }
 
 /* #homeTiles beats the generic `body.page-index h3` rules */
