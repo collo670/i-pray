@@ -148,11 +148,11 @@ body.page-index::before {
 :root.dark body.page-index::before {
     background: #152927;
 }
-/* Home page background: maroon into a faded sky blue into green, diagonal.
-   :where keeps the Settings colour themes able to override it; dark mode
-   keeps its own gradient above. */
+/* Home page background: uses the app root color (--index-blend), i.e. the
+   index page background, so the home page matches the root color.
+   :where keeps the Settings colour themes able to override it. */
 :where(body.page-index) {
-    --primary-color: linear-gradient(160deg, #3E1517 0%, #7c2133 24%, #b48391 41%, #c3dbe9 52%, #7da58a 67%, #035313 94%);
+    --primary-color: var(--index-blend);
 }
 .card {
     background-color: var(--surface-0);
@@ -2228,7 +2228,7 @@ body.prayer-topbar .nav-links a:focus-visible {
    --------------------------------------------------------------------------- */
 /* :where keeps the Settings colour themes able to override it */
 :where(body.page-index) {
-    --primary-color: linear-gradient(160deg, #3E1517 0%, #7c2133 24%, #b48391 41%, #c3dbe9 52%, #7da58a 67%, #035313 94%);
+    --primary-color: var(--index-blend);
 }
 :root.dark body.page-index::before {
     background: linear-gradient(160deg, #35101a 0%, #24131c 30%, #121d29 52%, #0c2416 75%, #06210f 100%);
