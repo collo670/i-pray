@@ -9,9 +9,13 @@
     /* Override Tailwind's default sans stack so utilities inherit the app font */
     --font-sans: 'Cormorant Garamond', Georgia, serif;
 
-    /* Blend of the index background gradient stops
-       (#035313 + #e7d7dc + #62acdd → #6f9d99) */
-    --index-blend: #6f9d99;
+    /* Index page background: slanted (135deg, top-left to bottom-right)
+       maroon #7c2133 -> sky blue #87ceeb -> the original green #035313 (the
+       green stop of the gradient this page started with, see
+       --primary-color above). Maroon and green each hold solid over their
+       corner (22%); the sky blue only peaks briefly in the middle, so it
+       fades away on both sides. */
+    --index-blend: linear-gradient(135deg, #831c31 0%, #7c2133 22%, #87ceeb 50%, #158f2d 78%, #0b8524 100%);
 
     --surface-0: #f7faf9;
     --surface-1: #edf3f2;
@@ -125,9 +129,10 @@ body.page-index .text-xl { font-size: calc(1.35rem * var(--ipray-text-scale, 1))
 :root.dark .bg-gradient-vintage {
     background: linear-gradient(135deg, #0b1a10 0%, #1b1626 50%, #0f1a24 100%);
 }
-/* Index page only: paint the gradient on a fixed full-viewport layer so it
-   always covers the whole screen on mobile (dynamic address bars break 100vh,
-   and iOS Safari ignores background-attachment: fixed). */
+/* Index page only: paint the maroon/blue/green gradient (--index-blend) on a
+   fixed full-viewport layer so it always covers the whole screen on mobile
+   (dynamic address bars break 100vh, and iOS Safari ignores
+   background-attachment: fixed). */
 body.page-index.bg-gradient-vintage,
 :root.dark body.page-index.bg-gradient-vintage {
     background: transparent;
@@ -137,10 +142,16 @@ body.page-index::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: var(--primary-color);
+    background: var(--index-blend);
 }
 :root.dark body.page-index::before {
     background: linear-gradient(135deg, #0b1a10 0%, #1b1626 50%, #0f1a24 100%);
+}
+/* Home page background: maroon into a faded sky blue into green, diagonal.
+   :where keeps the Settings colour themes able to override it; dark mode
+   keeps its own gradient above. */
+:where(body.page-index) {
+    --primary-color: linear-gradient(160deg, #3E1517 0%, #7c2133 24%, #b48391 41%, #c3dbe9 52%, #7da58a 67%, #035313 94%);
 }
 .card {
     background-color: var(--surface-0);
@@ -2208,4 +2219,234 @@ body.prayer-topbar .nav-links a:focus-visible {
     font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   Home page app layout: header in the page (no top bar), season-coloured
+   "today" card, tiles and a floating dock
+   --------------------------------------------------------------------------- */
+/* :where keeps the Settings colour themes able to override it */
+:where(body.page-index) {
+    --primary-color: linear-gradient(160deg, #3E1517 0%, #7c2133 24%, #b48391 41%, #c3dbe9 52%, #7da58a 67%, #035313 94%);
+}
+:root.dark body.page-index::before {
+    background: linear-gradient(160deg, #35101a 0%, #24131c 30%, #121d29 52%, #0c2416 75%, #06210f 100%);
+}
+
+.home-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1.25rem 0;
+}
+body.page-index .home-head h1 { margin: 0; font-size: 2.6rem; line-height: 1; font-weight: 700; color: #f0c96a; }
+.home-head p { margin: 0.2rem 0 0; font-weight: 600; color: #fbeac0; }
+.home-head .season-img { width: 68px; height: 68px; border-width: 3px; flex-shrink: 0; }
+
+/* Top-bar theme button: placed on top before the Mary icon. Only switches
+   light/dark mode. */
+.home-head .home-theme-btn {
+    margin-left: auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 0;
+    background: transparent;
+    color: var(--topbar-gold, #f0c96a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.home-head .home-theme-btn:active { transform: scale(0.92); }
+.home-head .home-theme-btn:focus-visible { outline: 2px solid var(--topbar-gold, #f0c96a); outline-offset: 2px; }
+
+/* Round button at the bottom: opens the options (chaguo) panel directly.
+   Keeps the former dock-toggle position (bottom centre). */
+.bottom-menu-btn {
+    position: fixed;
+    left: 50%;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    transform: translateX(-50%);
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 9999px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #7c2133;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(124, 33, 51, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+}
+.bottom-menu-btn:active { transform: translateX(-50%) scale(0.94); }
+.bottom-menu-btn:focus-visible { outline: 3px solid #f0c96a; outline-offset: 3px; }
+.bottom-menu-btn svg { width: 26px; height: 26px; }
+:root.dark .bottom-menu-btn {
+    background: #f0c96a;
+    color: #1f2937;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+:root.dark .bottom-menu-btn:focus-visible { outline-color: #fff; }
+
+#liturgicalCard {
+    background: linear-gradient(145deg, var(--hero-a), var(--hero-b));
+    border: 1px solid rgba(240, 201, 106, 0.55);
+    box-shadow: var(--shadow-lg);
+    color: #fff;
+}
+#liturgicalCard .text-center { text-align: left; }
+#liturgicalCard[data-color="green"]  { --hero-a: #2E7D32; --hero-b: #124017; }
+#liturgicalCard[data-color="purple"] { --hero-a: #8b2a41; --hero-b: #45101d; }
+#liturgicalCard[data-color="white"]  { --hero-a: #8a6a0c; --hero-b: #57420a; }
+#liturgicalCard[data-color="red"]    { --hero-a: #b81c36; --hero-b: #6d0c1f; }
+#liturgicalCard[data-color="gold"]   { --hero-a: #9a4a08; --hero-b: #5e2d05; }
+#liturgicalCard .liturgical-day,
+#liturgicalCard .liturgical-week,
+#liturgicalCard .feast-day { color: #fff; }
+#liturgicalCard .season-badge,
+#liturgicalCard .psalter-chip { background: rgba(255, 255, 255, 0.16); color: #fdf1cf; }
+#liturgicalCard #toggleUpcomingFeasts { color: #f7d98c !important; }
+
+#homeTiles .home-tile {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.35rem;
+    text-align: left;
+    border: 1px solid rgba(124, 33, 51, 0.16);
+    border-radius: 1.5rem;
+}
+:root.dark #homeTiles .home-tile { border-color: rgba(240, 201, 106, 0.28); }
+
+.home-a11y { bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+
+/* The round button stays; the old bar opens above it */
+.dock-root {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    height: 0;
+    pointer-events: none;
+}
+.dock-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(20, 8, 12, 0.28);
+    cursor: pointer;
+    pointer-events: auto;
+}
+.dock-scrim[hidden] { display: none; }
+.dock-toggle {
+    position: absolute;
+    left: 50%;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    z-index: 2;
+    transform: translateX(-50%);
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 9999px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #7c2133;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(124, 33, 51, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+.dock-toggle:hover { box-shadow: 0 8px 22px rgba(124, 33, 51, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2); }
+.dock-toggle:active { transform: translateX(-50%) scale(0.94); }
+.dock-toggle:focus-visible { outline: 3px solid #f0c96a; outline-offset: 3px; }
+.dock-toggle-icon { width: 26px; height: 26px; transition: transform 0.2s ease; }
+.dock-root.is-open .dock-toggle-icon { transform: rotate(45deg); }
+:root.dark .dock-toggle {
+    background: #f0c96a;
+    color: #1f2937;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+:root.dark .dock-toggle:focus-visible { outline-color: #fff; }
+
+.dock {
+    position: absolute;
+    left: 50%;
+    bottom: calc(0.9rem + 58px + 0.7rem + env(safe-area-inset-bottom, 0px));
+    z-index: 1;
+    transform: translateX(-50%) translateY(10px);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(100% - 1.5rem, 28rem);
+    padding: 0.4rem;
+    border-radius: 1.75rem;
+    background: rgba(255, 255, 255, 0.93);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(27, 10, 14, 0.32);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.32, 0.72, 0.24, 1), visibility 0s linear 0.2s;
+}
+.dock.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.32, 0.72, 0.24, 1), visibility 0s;
+}
+.dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 48px;
+    min-width: 0;
+    border: 0;
+    border-radius: 1.25rem;
+    background: none;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #5e1524;
+    text-decoration: none;
+    cursor: pointer;
+}
+.dock-item:focus-visible { outline: 2px solid #7c2133; outline-offset: 2px; }
+.dock-icon { display: flex; justify-content: center; padding: 0.25rem 0.8rem; border-radius: 999px; }
+.dock-icon svg { width: 1.35rem; height: 1.35rem; }
+.dock-item[aria-current="page"] .dock-icon { background: #7c2133; color: #fff; }
+:root.dark .dock { background: rgba(26, 35, 42, 0.94); }
+:root.dark .dock-item { color: #f0c96a; }
+:root.dark .dock-item:focus-visible { outline-color: #f0c96a; }
+:root.dark .dock-item[aria-current="page"] .dock-icon { background: #f0c96a; color: #1f2937; }
+@media (prefers-reduced-motion: reduce) {
+    .dock, .dock-toggle-icon { transition: none; }
+}
+@media print {
+    .dock-root { display: none; }
+}
+
+/* A filter on <body> would unpin the fixed dock, so filter its parts instead */
+body.page-index.high-contrast { filter: none; }
+body.page-index.high-contrast :is(.home-head, main, .dock, .dock-toggle) { filter: contrast(1.8); }
+@media (prefers-contrast: high) {
+    body.page-index .home-head :is(h1, p) { color: #3E1517; }
 }

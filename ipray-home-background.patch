@@ -1,0 +1,29 @@
+From 8b47af7327766f93ec438124708ac5591c04b77b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 09:07:04 +0000
+Subject: [PATCH] Home: maroon, sky blue and green diagonal background
+
+---
+ css/index.css | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/css/index.css b/css/index.css
+index c04b59c7..8a753984 100644
+--- a/css/index.css
++++ b/css/index.css
+@@ -142,6 +142,12 @@ body.page-index::before {
+ :root.dark body.page-index::before {
+     background: linear-gradient(135deg, #0b1a10 0%, #1b1626 50%, #0f1a24 100%);
+ }
++/* Home page background: maroon into a faded sky blue into green, diagonal.
++   :where keeps the Settings colour themes able to override it; dark mode
++   keeps its own gradient above. */
++:where(body.page-index) {
++    --primary-color: linear-gradient(160deg, #3E1517 0%, #7c2133 24%, #b48391 41%, #c3dbe9 52%, #7da58a 67%, #035313 94%);
++}
+ .card {
+     background-color: var(--surface-0);
+     border-radius: var(--radius-md);
+-- 
+2.43.0
+

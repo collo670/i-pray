@@ -46,35 +46,21 @@
 </head>
 <body class="page-index min-h-screen bg-gradient-vintage dark:bg-gray-900 transition-colors duration-300">
     <div id="app" class="relative z-10 page-content">
-        <!-- App Bar: full-width, sits below the device status bar (safe area), fixed while scrolling -->
-        <header id="appBar" class="app-bar" role="banner">
-            <div class="header-content">
-                <div class="app-bar-brand">
-                    <h1 id="appTitle" class="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                        ipray
-                    </h1>
-                    <p id="appSubtitle" class="text-xs text-gray-600 dark:text-gray-400">
-                        Your Prayer Companion
-                    </p>
-                </div>
-                <div class="flex items-center gap-1">
-                    <!-- Dark mode toggle -->
-                    <button id="darkModeQuickToggle" class="app-bar-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
-                        <svg id="darkModeIconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <svg id="darkModeIconMoon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg>
-                    </button>
-                    <!-- Options (More) -->
-                    <button id="optionsToggle" class="app-bar-btn" aria-label="Options" title="Options" aria-expanded="false" aria-controls="optionsPanel">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
+        <header class="home-head" data-fixed-text-size>
+            <div>
+                <h1 id="appTitle">ipray</h1>
+                <p id="appSubtitle">Your Prayer Companion</p>
             </div>
+            <!-- Light/dark mode toggle: placed on top before the Mary icon -->
+            <button type="button" id="darkModeQuickToggle" class="home-theme-btn" aria-label="Toggle dark mode">
+                <svg id="darkModeIconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <svg id="darkModeIconMoon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            </button>
+            <img class="season-img" src="assets/images/maria-mdogo.jpg" alt="Liturgical Season" fetchpriority="high" decoding="async">
         </header>
 
         <!-- Install Button -->
@@ -88,11 +74,6 @@
              app-wide setting (js/text-size.js) applies to the other pages -->
         <main class="max-w-2xl mx-auto px-5 pb-32 pt-6" role="main" data-fixed-text-size>
             <div id="homeView" class="space-y-6">
-                <!-- Liturgical Season Image -->
-                <div class="flex justify-center">
-                    <img class="season-img" src="assets/images/maria-mdogo.jpg" alt="Liturgical Season" fetchpriority="high" decoding="async">
-                </div>
-
                 <!-- Liturgical Date Card (populated dynamically from the liturgical calendar) -->
                 <div id="liturgicalCard" class="liturgical-card" data-color="green" aria-live="polite" aria-label="Liturgical Information">
                     <div class="text-center">
@@ -331,10 +312,10 @@
             </div>
         </div>
 
-        <!-- Options Top Sheet: opened from the Options button in the app bar; expands down
-             from the top nav bar, mirroring the Prayers bottom sheet -->
-        <div id="optionsPanel" class="sheet-overlay sheet-from-top hidden" role="dialog" aria-modal="true" aria-labelledby="optionsPanelTitle">
+        <!-- Options sheet: opened from the dock -->
+        <div id="optionsPanel" class="sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="optionsPanelTitle">
             <div class="sheet-panel">
+                <div class="sheet-handle" aria-hidden="true"></div>
                 <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 sticky top-0 bg-gray-50 dark:bg-gray-900 z-10">
                     <h2 id="optionsPanelTitle" class="text-xl font-bold text-gray-800 dark:text-gray-100" data-translate="options">Options</h2>
                     <button id="closeOptionsPanel" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700" aria-label="Close options">
@@ -427,12 +408,12 @@
                         </p>
                     </div>
                 </div>
-                <div class="sheet-handle" aria-hidden="true"></div>
             </div>
         </div>
 
+
         <!-- Accessibility Menu -->
-        <div id="accessibilityMenu" class="fixed top-16 right-4 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 z-50 hidden" role="dialog" aria-labelledby="accessibilityMenu">
+        <div id="accessibilityMenu" class="home-a11y fixed right-4 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 z-50 hidden" role="dialog" aria-labelledby="accessibilityMenu">
             <h4 class="font-bold mb-2 text-gray-800 dark:text-gray-100">Accessibility</h4>
             <div class="space-y-2">
                 <button id="highContrastToggle" class="flex items-center w-full p-2 rounded hover:bg-gray-100">
@@ -484,20 +465,12 @@
     <!-- Main JavaScript -->
     <script src="js/liturgical-calendar.js" defer></script>
     <script src="js/index.js" defer></script>
-    <script>
-        (function () {
-            var btn = document.getElementById('darkModeQuickToggle');
-            if (!btn) return;
-            btn.addEventListener('click', function () {
-                window.IPrayTheme.toggle();
-            });
-        })();
-    </script>
     <!-- Options top sheet toggle: slides down from the app bar, mirroring the prayers sheet -->
     <script>
         (function () {
             var panel = document.getElementById('optionsPanel');
-            var openBtn = document.getElementById('optionsToggle');
+            // The round button at the bottom opens the options (chaguo) panel directly.
+            var openBtn = document.getElementById('bottomMenuBtn');
             var closeBtn = document.getElementById('closeOptionsPanel');
             if (!panel) return;
 
@@ -688,6 +661,36 @@
             });
         })();
     </script>
+        <!-- Round button at the bottom: opens the options (chaguo) panel directly -->
+        <button type="button" id="bottomMenuBtn" class="bottom-menu-btn" aria-label="Open options">
+            <svg class="bottom-menu-icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+
+        <!-- Top bar theme button: only switches light/dark mode -->
+        <script>
+            (function () {
+                var btn = document.getElementById('darkModeQuickToggle');
+                if (!btn) return;
+                btn.addEventListener('click', function () {
+                    window.IPrayTheme.toggle();
+                });
+            })();
+        </script>
+
+        <!-- Bottom round button: opens the options (chaguo) panel directly -->
+        <script>
+            (function () {
+                var btn = document.getElementById('bottomMenuBtn');
+                var panel = document.getElementById('optionsPanel');
+                if (!btn || !panel) return;
+                btn.addEventListener('click', function () {
+                    panel.classList.remove('hidden');
+                    requestAnimationFrame(function () { panel.classList.add('open'); });
+                    document.body.classList.add('overflow-hidden');
+                    btn.setAttribute('aria-expanded', 'true');
+                });
+            })();
+        </script>
     <script src="js/prevent-zoom.js" defer></script>
 </body>
 </html>
