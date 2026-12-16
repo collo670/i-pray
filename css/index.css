@@ -1591,11 +1591,12 @@ body.prayer-topbar .nav-links a:focus-visible {
 
 :root:not(.dark) #homeTiles .home-tile-icon {
     background: var(--index-page-bg);
+    color: #f0c96a;
 }
 
 .home-tile-icon svg {
-    width: 62%;
-    height: 62%;
+    width: 70%;
+    height: 70%;
 }
 
 /* #homeTiles beats the generic `body.page-index h3` rules */
