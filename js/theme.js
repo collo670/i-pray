@@ -108,6 +108,7 @@
       try {
         window.dispatchEvent(new CustomEvent('ipray:themechange', { detail: { dark: dark } }));
       } catch (e) {}
+      if (window.IPrayStatusBar) window.IPrayStatusBar.refresh();
     }
   }
 

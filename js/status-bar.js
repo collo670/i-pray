@@ -2,32 +2,23 @@
 // Status bar blend — shared by every page (loaded right after
 // css/status-bar-safe-area.css).
 //
-// While a page sits at the top, its maroon top nav bar paints the mobile
-// status-bar area itself. As the page scrolls and the bar slides up under
-// the status bar, the bar fades out and the status bar fades from the
-// bar's maroon into the colour of the page underneath it, so the bar
-// dissolves into the page instead of leaving a maroon (or raw content)
-// strip behind the clock and battery icons:
+// The mobile status bar follows the page background in its active theme.
+// Where a top nav bar extends into the status-bar area, a sampled page-color
+// strip keeps that area in sync while preserving readable status-bar icons:
 //
 // - Where the page draws under the status bar (iOS installed app and
-//   other viewport-fit=cover cases, env(safe-area-inset-top) > 0) a fixed
-//   strip exactly as tall as the status bar, .sb-scrim, fades in with the
-//   page colour while the bar fades out beneath it; its painted layer runs
-//   on below the status bar and dissolves into the page along an eased
-//   mask, so status bar and page read as one continuous colour.
+//   other viewport-fit=cover cases, env(safe-area-inset-top) > 0), a fixed
+//   strip exactly as tall as the status bar, .sb-scrim, uses the page colour
+//   and dissolves into the page along an eased mask.
 // - Where the browser paints the status bar itself from <meta name=
 //   "theme-color"> (Android Chrome, Samsung Internet, Safari tabs) the
 //   inset is 0 and the strip collapses, so each theme-color is moved
 //   between its own value and the page colour instead.
 // - On Android the strip comes back as the fade alone, so it looks like
-//   iOS: theme-color moves to a whitish frost of the page colour (the page
-//   colour itself in dark mode), and the strip's fade starts at the very
-//   top of the page in that same colour, fully opaque, so the status bar
-//   flows into the page instead of ending in a hard line.
+//   iOS: theme-color and the fade use the sampled page colour, and the strip
+//   starts at the very top of the page so the status bar flows into the page.
 //
-// Bars that stay pinned (position: fixed, or a sticky bar that engages)
-// never leave the top, so they stay opaque and the status bar keeps their
-// colour. css/status-bar-safe-area.css styles the strip.
+// css/status-bar-safe-area.css styles the strip.
 // ---------------------------------------------------------------------------
 
 (function () {
@@ -47,11 +38,6 @@
     var SAMPLE_EVERY = 120;
     // Scrim alpha once fully blended, behind the status bar icons.
     var SCRIM_ALPHA = 0.95;
-    // Android: how far the page colour is lifted towards white for the
-    // status bar and the fade below it, in light mode.
-    var FROST = 0.7;
-    var WHITE = [255, 255, 255];
-
     var root = document.documentElement;
     var scrim = null;
     var bar = null;
@@ -323,12 +309,13 @@
             var cs = getComputedStyle(el);
             if (cs.visibility === 'hidden' || cs.opacity === '0') continue;
             var box = el === root ? viewport : el.getBoundingClientRect();
-            layer(gradientColor(cs.backgroundImage, box, x, y));
-            layer(parseColor(cs.backgroundColor));
             // Full-size ::before / ::after used as a background layer (e.g.
-            // body.page-index::before, a fixed wash behind the page).
+            // body.page-index::before, a fixed wash above the page background).
+            // The element stack is top-to-bottom, so pseudo layers are added
+            // before the element background they paint over.
             for (var k = 0; k < PSEUDOS.length; k++) {
-                var ps = getComputedStyle(el, PSEUDOS[k]);
+                var pseudo = PSEUDOS.length - 1 - k;
+                var ps = getComputedStyle(el, PSEUDOS[pseudo]);
                 if (!ps.content || ps.content === 'none' || ps.display === 'none') continue;
                 var fixed = ps.position === 'fixed';
                 if (!fixed && ps.position !== 'absolute') continue;
@@ -337,6 +324,8 @@
                 layer(gradientColor(ps.backgroundImage, ref, x, y));
                 layer(parseColor(ps.backgroundColor));
             }
+            layer(gradientColor(cs.backgroundImage, box, x, y));
+            layer(parseColor(cs.backgroundColor));
         }
         if (alpha < 0.995) {
             // Canvas colour behind everything
@@ -350,12 +339,23 @@
     function samplePage() {
         lastSample = Date.now();
         var y = (scrim ? scrim.getBoundingClientRect().height : 0) + 2;
-        var w = window.innerWidth;
+        var w = root.clientWidth || window.innerWidth;
         // The side edges show the page background more reliably than the
         // middle, where cards pass by.
         pageLeft = colorAt(4, y);
         pageRight = colorAt(Math.max(4, w - 5), y);
         pageColor = mix(pageLeft, pageRight, 0.5);
+    }
+
+    function syncThemeColorBase() {
+        if (!pageColor) return;
+        var color = hex(pageColor);
+        for (var i = 0; i < themeMetas.length; i++) {
+            var meta = themeMetas[i];
+            meta.__sbBase = color;
+            meta.__sbWritten = color;
+            if (meta.getAttribute('content') !== color) meta.setAttribute('content', color);
+        }
     }
 
     // Keep white status-bar icons readable on the iOS installed app.
@@ -366,13 +366,6 @@
             if (luminance(d) <= 0.3) return d;
         }
         return NAV;
-    }
-
-    // Android: the whitish frost iOS shows behind its status bar. Dark mode
-    // keeps the page colour, which is already dark.
-    function frost(c) {
-        var dark = root.classList.contains('dark') || root.getAttribute('data-theme') === 'dark';
-        return dark ? c : mix(c, WHITE, FROST);
     }
 
     // ---- scroll progress --------------------------------------------------
@@ -459,7 +452,7 @@
         var toLeft = NAV;
         var toRight = NAV;
         if (pageColor && androidFade) {
-            toLeft = toRight = frost(pageColor);
+            toLeft = toRight = pageColor;
         } else if (pageColor) {
             toLeft = forIosIcons(pageLeft);
             toRight = forIosIcons(pageRight);
@@ -479,7 +472,7 @@
         // it, so the status bar always matches what is right below it.
         // Left-to-right so backgrounds that change across the screen
         // (diagonal gradients) still line up with the strip.
-        var alpha = androidFade ? p : SCRIM_ALPHA * p;
+        var alpha = iosStandalone ? SCRIM_ALPHA : (androidFade ? p : SCRIM_ALPHA * p);
         root.style.setProperty('--sb-scrim-left', rgba(left, alpha));
         root.style.setProperty('--sb-scrim-right', rgba(right, alpha));
         if (androidFade) {
@@ -518,13 +511,28 @@
         pageColor = null;
         shownLeft = shownRight = null;
         lastKey = '';
+        samplePage();
+        syncThemeColorBase();
         schedule();
     }
+
+    window.IPrayStatusBar = { refresh: resample };
 
     function init() {
         ensureScrim();
         refreshBar();
+        samplePage();
+        syncThemeColorBase();
         update();
+        document.body.addEventListener('transitionend', function (event) {
+            if (event.target === document.body &&
+                (event.propertyName === 'background' || event.propertyName === 'background-color')) {
+                resample();
+            }
+        });
+        window.addEventListener('ipray:themechange', function () {
+            window.requestAnimationFrame(resample);
+        });
         // Theme / dark-mode switches recolour both the bar and the page.
         if (window.MutationObserver) {
             var strip = function (v) { return (v || '').replace(/\bsb-(?:scrolled|android)\b/g, '').trim().split(/\s+/).sort().join(' '); };

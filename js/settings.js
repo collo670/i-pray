@@ -177,6 +177,7 @@ function updateManifestThemeColor() {
     }
 
     document.querySelector('meta[name="theme-color"]').setAttribute('content', themeColor);
+    if (window.IPrayStatusBar) window.IPrayStatusBar.refresh();
 }
 
 function highlightSelectedLanguage(lang) {

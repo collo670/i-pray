@@ -46,10 +46,10 @@
 }
 
 /* -- Status bar strip (js/status-bar.js) --
-   Transparent while the top bar covers the status bar. As the bar scrolls
-   up and fades out, the script fades the strip in with the colour of the
-   page underneath (--sb-scrim-left / --sb-scrim-right, sampled at each
-   side so it follows backgrounds that change across the screen).
+   The script colors the strip with the page background in the active theme
+   (--sb-scrim-left / --sb-scrim-right, sampled at each side). In the iOS
+   installed app it stays visible over a pinned top bar; elsewhere it fades
+   in as the bar scrolls away.
 
    The strip itself is only as tall as the status bar (the script measures
    it); what is painted is its ::before, which runs on past the status bar
