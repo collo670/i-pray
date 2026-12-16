@@ -135,17 +135,17 @@ body.page-index .text-xl { font-size: calc(1.35rem * var(--ipray-text-scale, 1))
    background-attachment: fixed). */
 body.page-index.bg-gradient-vintage,
 :root.dark body.page-index.bg-gradient-vintage {
-    background: transparent;
+    background-color: #152927;
 }
 body.page-index::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: var(--index-blend);
+    background: #152927;
 }
 :root.dark body.page-index::before {
-    background: linear-gradient(135deg, #0b1a10 0%, #1b1626 50%, #0f1a24 100%);
+    background: #152927;
 }
 /* Home page background: maroon into a faded sky blue into green, diagonal.
    :where keeps the Settings colour themes able to override it; dark mode
