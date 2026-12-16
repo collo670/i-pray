@@ -17,6 +17,7 @@
        briefly in the middle, so it fades away on both sides. This is also the
        app root color (--primary-color) above. */
     --index-blend: linear-gradient(135deg, #7c2133 0%, #7c2133 22%, #87ceeb 50%, #035313 78%, #035313 100%);
+    --index-page-bg: #152927;
 
     --surface-0: #f7faf9;
     --surface-1: #edf3f2;
@@ -49,6 +50,7 @@ body.dark-mode,
 :root.dark {
     /* Use the Masifu ya Asubuhi dark palette across the app */
     --index-blend: #111827;
+    --index-page-bg: #111827;
 
     --surface-0: #111827;
     --surface-1: #1f2937;
@@ -145,20 +147,20 @@ body.page-index .text-xl { font-size: calc(1.35rem * var(--ipray-text-scale, 1))
    always covers the screen on mobile (dynamic address bars break 100vh, and
    iOS Safari ignores background-attachment: fixed). */
 body.page-index.bg-gradient-vintage {
-    background-color: #152927;
+    background-color: var(--index-page-bg);
 }
 :root.dark body.page-index.bg-gradient-vintage {
-    background-color: var(--surface-0);
+    background-color: var(--index-page-bg);
 }
 body.page-index::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: #152927;
+    background: var(--index-page-bg);
 }
 :root.dark body.page-index::before {
-    background: var(--surface-0);
+    background: var(--index-page-bg);
 }
 /* Home page background: uses the app root color (--index-blend), i.e. the
    index page background, so the home page matches the root color.
@@ -2243,7 +2245,7 @@ body.prayer-topbar .nav-links a:focus-visible {
     --primary-color: var(--index-blend);
 }
 :root.dark body.page-index::before {
-    background: var(--surface-0);
+    background: var(--index-page-bg);
 }
 
 .home-head {

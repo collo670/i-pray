@@ -17,6 +17,8 @@
 
   var KEY = 'darkMode';      // canonical: 'true' | 'false'
   var LEGACY_KEY = 'theme';  // older pages: 'dark' | 'light'
+  var IS_INDEX_PAGE = document.currentScript &&
+    document.currentScript.getAttribute('src') === 'js/theme.js';
 
   // The light/dark button in the app bar is a moon (a sun in dark mode),
   // round like the home page's. Older pages still carry the word "Dark" or
@@ -87,6 +89,12 @@
     syncControls(dark);
   }
 
+  function syncIndexThemeColor(dark) {
+    if (!IS_INDEX_PAGE && (!document.body || !document.body.classList.contains('page-index'))) return;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#111827' : '#152927');
+  }
+
   function apply(dark) {
     dark = !!dark;
     var root = document.documentElement;
@@ -95,6 +103,7 @@
     root.classList.toggle('light', !dark);
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
     applyToBody(dark);
+    syncIndexThemeColor(dark);
     if (changed) {
       try {
         window.dispatchEvent(new CustomEvent('ipray:themechange', { detail: { dark: dark } }));

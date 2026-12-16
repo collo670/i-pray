@@ -20,8 +20,23 @@ body.masifu-modern {
     color: var(--text-primary, #1a1a1a);
 }
 
+body.masifu-modern:not(.dark-mode),
+body.masifu-topbar:not(.dark-mode) {
+    background-color: var(--index-page-bg, #152927);
+}
+
 body.masifu-modern.dark-mode {
     color: var(--text-primary, #eee);
+}
+
+body.masifu-modern:not(.dark-mode) .container,
+body.masifu-topbar:not(.dark-mode) .container {
+    color: #000;
+}
+
+body.masifu-modern:not(.dark-mode) .container > h1,
+body.masifu-topbar:not(.dark-mode) .container > h1 {
+    color: var(--topbar-gold, #f0c96a);
 }
 
 body.masifu-modern .container {
