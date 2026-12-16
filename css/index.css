@@ -15,7 +15,7 @@
        --primary-color above). Maroon and green each hold solid over their
        corner (22%); the sky blue only peaks briefly in the middle, so it
        fades away on both sides. */
-    --index-blend: linear-gradient(135deg, #7c2133 0%, #7c2133 22%, #87ceeb 50%, #035313 78%, #035313 100%);
+    --index-blend: linear-gradient(135deg, #9c233b 10%, #87ceeb 50%, #3cd662 78%, #2ad44c 100%);
 
     --surface-0: #f7faf9;
     --surface-1: #edf3f2;
