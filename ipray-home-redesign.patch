@@ -1,0 +1,346 @@
+From 991d9de70daa3e5836fb4e5d95c7921ee9e2eb74 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 08:56:14 +0000
+Subject: [PATCH] Home: replace the top bar with an in-page header and a
+ floating dock; new app layout and maroon-blue-green background
+
+---
+ css/index.css           | 102 ++++++++++++++++++++++++++++++++++++++++
+ dist/output.css         |   3 --
+ index.html              |  85 ++++++++++++++++++---------------
+ js/index.js             |   6 +++
+ tests/e2e/pages.spec.js |   7 ++-
+ 5 files changed, 161 insertions(+), 42 deletions(-)
+
+diff --git a/css/index.css b/css/index.css
+index c04b59c7..20149f06 100644
+--- a/css/index.css
++++ b/css/index.css
+@@ -2209,3 +2209,105 @@ body.prayer-topbar .nav-links a:focus-visible {
+     line-height: 1;
+     cursor: pointer;
+ }
++
++/* ---------------------------------------------------------------------------
++   Home page app layout: header in the page (no top bar), season-coloured
++   "today" card, tiles and a floating dock
++   --------------------------------------------------------------------------- */
++/* :where keeps the Settings colour themes able to override it */
++:where(body.page-index) {
++    --primary-color: linear-gradient(160deg, #3E1517 0%, #7c2133 24%, #b48391 41%, #c3dbe9 52%, #7da58a 67%, #035313 94%);
++}
++:root.dark body.page-index::before {
++    background: linear-gradient(160deg, #35101a 0%, #24131c 30%, #121d29 52%, #0c2416 75%, #06210f 100%);
++}
++
++.home-head {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: 1rem;
++    max-width: 42rem;
++    margin: 0 auto;
++    padding: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1.25rem 0;
++}
++body.page-index .home-head h1 { margin: 0; font-size: 2.6rem; line-height: 1; font-weight: 700; color: #f0c96a; }
++.home-head p { margin: 0.2rem 0 0; font-weight: 600; color: #fbeac0; }
++.home-head .season-img { width: 68px; height: 68px; border-width: 3px; flex-shrink: 0; }
++
++#liturgicalCard {
++    background: linear-gradient(145deg, var(--hero-a), var(--hero-b));
++    border: 1px solid rgba(240, 201, 106, 0.55);
++    box-shadow: var(--shadow-lg);
++    color: #fff;
++}
++#liturgicalCard .text-center { text-align: left; }
++#liturgicalCard[data-color="green"]  { --hero-a: #2E7D32; --hero-b: #124017; }
++#liturgicalCard[data-color="purple"] { --hero-a: #8b2a41; --hero-b: #45101d; }
++#liturgicalCard[data-color="white"]  { --hero-a: #8a6a0c; --hero-b: #57420a; }
++#liturgicalCard[data-color="red"]    { --hero-a: #b81c36; --hero-b: #6d0c1f; }
++#liturgicalCard[data-color="gold"]   { --hero-a: #9a4a08; --hero-b: #5e2d05; }
++#liturgicalCard .liturgical-day,
++#liturgicalCard .liturgical-week,
++#liturgicalCard .feast-day { color: #fff; }
++#liturgicalCard .season-badge,
++#liturgicalCard .psalter-chip { background: rgba(255, 255, 255, 0.16); color: #fdf1cf; }
++#liturgicalCard #toggleUpcomingFeasts { color: #f7d98c !important; }
++
++#homeTiles .home-tile {
++    align-items: flex-start;
++    justify-content: space-between;
++    gap: 0.35rem;
++    text-align: left;
++    border: 1px solid rgba(124, 33, 51, 0.16);
++    border-radius: 1.5rem;
++}
++:root.dark #homeTiles .home-tile { border-color: rgba(240, 201, 106, 0.28); }
++
++.home-a11y { bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
++
++.dock {
++    position: fixed;
++    left: 50%;
++    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
++    transform: translateX(-50%);
++    z-index: 45;
++    display: grid;
++    grid-template-columns: repeat(5, minmax(0, 1fr));
++    width: min(100% - 1.5rem, 28rem);
++    padding: 0.4rem;
++    border-radius: 1.75rem;
++    background: rgba(255, 255, 255, 0.93);
++    -webkit-backdrop-filter: blur(14px);
++    backdrop-filter: blur(14px);
++    box-shadow: 0 12px 32px rgba(27, 10, 14, 0.32);
++}
++.dock-item {
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    min-height: 48px;
++    min-width: 0;
++    border: 0;
++    border-radius: 1.25rem;
++    background: none;
++    font: inherit;
++    font-size: 0.8rem;
++    font-weight: 700;
++    line-height: 1.2;
++    color: #5e1524;
++    cursor: pointer;
++}
++.dock-icon { display: flex; justify-content: center; padding: 0.25rem 0.8rem; border-radius: 999px; }
++.dock-icon svg { width: 1.35rem; height: 1.35rem; }
++.dock-item[aria-current="page"] .dock-icon { background: #7c2133; color: #fff; }
++:root.dark .dock { background: rgba(26, 35, 42, 0.94); }
++:root.dark .dock-item { color: #f0c96a; }
++:root.dark .dock-item[aria-current="page"] .dock-icon { background: #f0c96a; color: #1f2937; }
++
++/* A filter on <body> would unpin the fixed dock, so filter its parts instead */
++body.page-index.high-contrast { filter: none; }
++body.page-index.high-contrast :is(.home-head, main, .dock) { filter: contrast(1.8); }
++@media (prefers-contrast: high) {
++    body.page-index .home-head :is(h1, p) { color: #3E1517; }
++}
+diff --git a/dist/output.css b/dist/output.css
+index 6dd9d748..d23cee7f 100644
+--- a/dist/output.css
++++ b/dist/output.css
+@@ -313,9 +313,6 @@
+   .top-4 {
+     top: calc(var(--spacing) * 4);
+   }
+-  .top-16 {
+-    top: calc(var(--spacing) * 16);
+-  }
+   .right-0 {
+     right: calc(var(--spacing) * 0);
+   }
+diff --git a/index.html b/index.html
+index 3d05ddd8..fa4b5634 100644
+--- a/index.html
++++ b/index.html
+@@ -46,35 +46,12 @@
+ </head>
+ <body class="page-index min-h-screen bg-gradient-vintage dark:bg-gray-900 transition-colors duration-300">
+     <div id="app" class="relative z-10 page-content">
+-        <!-- App Bar: full-width, sits below the device status bar (safe area), fixed while scrolling -->
+-        <header id="appBar" class="app-bar" role="banner">
+-            <div class="header-content">
+-                <div class="app-bar-brand">
+-                    <h1 id="appTitle" class="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+-                        ipray
+-                    </h1>
+-                    <p id="appSubtitle" class="text-xs text-gray-600 dark:text-gray-400">
+-                        Your Prayer Companion
+-                    </p>
+-                </div>
+-                <div class="flex items-center gap-1">
+-                    <!-- Dark mode toggle -->
+-                    <button id="darkModeQuickToggle" class="app-bar-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+-                        <svg id="darkModeIconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+-                        </svg>
+-                        <svg id="darkModeIconMoon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+-                        </svg>
+-                    </button>
+-                    <!-- Options (More) -->
+-                    <button id="optionsToggle" class="app-bar-btn" aria-label="Options" title="Options" aria-expanded="false" aria-controls="optionsPanel">
+-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+-                        </svg>
+-                    </button>
+-                </div>
++        <header class="home-head" data-fixed-text-size>
++            <div>
++                <h1 id="appTitle">ipray</h1>
++                <p id="appSubtitle">Your Prayer Companion</p>
+             </div>
++            <img class="season-img" src="assets/images/maria-mdogo.jpg" alt="Liturgical Season" fetchpriority="high" decoding="async">
+         </header>
+ 
+         <!-- Install Button -->
+@@ -88,11 +65,6 @@
+              app-wide setting (js/text-size.js) applies to the other pages -->
+         <main class="max-w-2xl mx-auto px-5 pb-32 pt-6" role="main" data-fixed-text-size>
+             <div id="homeView" class="space-y-6">
+-                <!-- Liturgical Season Image -->
+-                <div class="flex justify-center">
+-                    <img class="season-img" src="assets/images/maria-mdogo.jpg" alt="Liturgical Season" fetchpriority="high" decoding="async">
+-                </div>
+-
+                 <!-- Liturgical Date Card (populated dynamically from the liturgical calendar) -->
+                 <div id="liturgicalCard" class="liturgical-card" data-color="green" aria-live="polite" aria-label="Liturgical Information">
+                     <div class="text-center">
+@@ -331,10 +303,10 @@
+             </div>
+         </div>
+ 
+-        <!-- Options Top Sheet: opened from the Options button in the app bar; expands down
+-             from the top nav bar, mirroring the Prayers bottom sheet -->
+-        <div id="optionsPanel" class="sheet-overlay sheet-from-top hidden" role="dialog" aria-modal="true" aria-labelledby="optionsPanelTitle">
++        <!-- Options sheet: opened from the dock -->
++        <div id="optionsPanel" class="sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="optionsPanelTitle">
+             <div class="sheet-panel">
++                <div class="sheet-handle" aria-hidden="true"></div>
+                 <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 sticky top-0 bg-gray-50 dark:bg-gray-900 z-10">
+                     <h2 id="optionsPanelTitle" class="text-xl font-bold text-gray-800 dark:text-gray-100" data-translate="options">Options</h2>
+                     <button id="closeOptionsPanel" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700" aria-label="Close options">
+@@ -427,12 +399,40 @@
+                         </p>
+                     </div>
+                 </div>
+-                <div class="sheet-handle" aria-hidden="true"></div>
+             </div>
+         </div>
+ 
++        <!-- Dock: the home page's navigation, including the former top bar's buttons -->
++        <nav class="dock" aria-label="App" data-fixed-text-size>
++            <a class="dock-item" href="index.html" id="dockHome" aria-current="page">
++                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/></svg></span>
++                <span data-translate="home">Home</span>
++            </a>
++            <button class="dock-item" type="button" id="dockPrayers" aria-haspopup="dialog" aria-controls="prayersSheet">
++                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></span>
++                <span data-translate="prayers">Prayers</span>
++            </button>
++            <a class="dock-item" href="pages/calendar.html">
++                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4m8-4v4M4 10h16M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg></span>
++                <span data-translate="calendar">Calendar</span>
++            </a>
++            <button class="dock-item" type="button" id="darkModeQuickToggle" aria-label="Toggle dark mode">
++                <span class="dock-icon"><svg id="darkModeIconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
++                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
++                        </svg>
++                        <svg id="darkModeIconMoon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
++                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
++                        </svg></span>
++                <span data-translate="theme">Theme</span>
++            </button>
++            <button class="dock-item" type="button" id="optionsToggle" aria-expanded="false" aria-controls="optionsPanel">
++                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
++                <span data-translate="options">Options</span>
++            </button>
++        </nav>
++
+         <!-- Accessibility Menu -->
+-        <div id="accessibilityMenu" class="fixed top-16 right-4 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 z-50 hidden" role="dialog" aria-labelledby="accessibilityMenu">
++        <div id="accessibilityMenu" class="home-a11y fixed right-4 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 z-50 hidden" role="dialog" aria-labelledby="accessibilityMenu">
+             <h4 class="font-bold mb-2 text-gray-800 dark:text-gray-100">Accessibility</h4>
+             <div class="space-y-2">
+                 <button id="highContrastToggle" class="flex items-center w-full p-2 rounded hover:bg-gray-100">
+@@ -688,6 +688,15 @@
+             });
+         })();
+     </script>
++    <script>
++        document.getElementById('dockPrayers').addEventListener('click', function () {
++            document.getElementById('prayersNavBtn').click();
++        });
++        document.getElementById('dockHome').addEventListener('click', function (e) {
++            e.preventDefault();
++            window.scrollTo({ top: 0, behavior: 'smooth' });
++        });
++    </script>
+     <script src="js/prevent-zoom.js" defer></script>
+ </body>
+ </html>
+diff --git a/js/index.js b/js/index.js
+index 97c26565..8e58978b 100644
+--- a/js/index.js
++++ b/js/index.js
+@@ -31,6 +31,7 @@ const translations = {
+         installApp: "Install ipray App",
+         copyright: "iPray App. All rights reserved.",
+         options: "Options",
++        theme: "Theme",
+         morningPrayer: "Morning Prayer",
+         officeOfReadings: "Office of Readings",
+         middayPrayer: "Midday Prayer",
+@@ -77,6 +78,7 @@ const translations = {
+         installApp: "Sakinisha App ya ipray",
+         copyright: "App ya iPray. Haki zote zimehifadhiwa.",
+         options: "Chaguo",
++        theme: "Mwanga",
+         morningPrayer: "Masifu ya Asubuhi",
+         officeOfReadings: "Ofisi ya Masomo",
+         middayPrayer: "Sala ya Mchana",
+@@ -122,6 +124,7 @@ const translations = {
+         installApp: "Instalar la App ipray",
+         copyright: "App iPray. Todos los derechos reservados.",
+         options: "Opciones",
++        theme: "Tema",
+         morningPrayer: "Oración de la Mañana",
+         officeOfReadings: "Oficio de Lectura",
+         middayPrayer: "Oración del Mediodía",
+@@ -167,6 +170,7 @@ const translations = {
+         installApp: "Installa l'app ipray",
+         copyright: "App iPray. Tutti i diritti riservati.",
+         options: "Opzioni",
++        theme: "Tema",
+         morningPrayer: "Lodi Mattutine",
+         officeOfReadings: "Ufficio delle Letture",
+         middayPrayer: "Ora Media",
+@@ -212,6 +216,7 @@ const translations = {
+         installApp: "Installer l'application ipray",
+         copyright: "Application iPray. Tous droits réservés.",
+         options: "Options",
++        theme: "Thème",
+         morningPrayer: "Laudes",
+         officeOfReadings: "Office des Lectures",
+         middayPrayer: "Prière de Midi",
+@@ -257,6 +262,7 @@ const translations = {
+         installApp: "Instalar o App ipray",
+         copyright: "App iPray. Todos os direitos reservados.",
+         options: "Opções",
++        theme: "Tema",
+         morningPrayer: "Oração da Manhã",
+         officeOfReadings: "Ofício das Leituras",
+         middayPrayer: "Oração do Meio-Dia",
+diff --git a/tests/e2e/pages.spec.js b/tests/e2e/pages.spec.js
+index 9ff2999b..c5693f3a 100644
+--- a/tests/e2e/pages.spec.js
++++ b/tests/e2e/pages.spec.js
+@@ -53,12 +53,17 @@ test('calendar weekdays are short English names in every language', async ({ pag
+     await expect(page.locator('#calendarGrid .cal-weekday')).toHaveText(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+ });
+ 
+-test('no page has a bottom navigation bar; every page but home has the round Home button', async ({ page }) => {
++test('home has the dock; every other page has the round Home button', async ({ page }) => {
+     const errors = collectErrors(page);
+     await isolate(page, { universalis: 'fail' });
+     await page.goto('index.html');
+     await expect(page.locator('nav[aria-label="Main Navigation"], .bottom-nav')).toHaveCount(0);
+     await expect(page.locator('.ipray-home-btn')).toHaveCount(0);
++    await expect(page.locator('header[role="banner"], .app-bar')).toHaveCount(0);
++    await expect(page.locator('.dock .dock-item')).toHaveCount(5);
++    await expect(page.locator('.dock')).toBeInViewport();
++    await page.click('#dockPrayers');
++    await expect(page.locator('#prayersSheet')).toBeVisible();
+     for (const url of ['pages/via-cruce.html', 'pages/mwaka1.html', 'pages/jumatano2.html', 'pages/amefufuka/031-amefufuka.html']) {
+         await page.goto(url);
+         await expect(page.locator('nav[aria-label="Main Navigation"], .bottom-nav')).toHaveCount(0);
+-- 
+2.43.0
+
