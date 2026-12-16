@@ -53,12 +53,17 @@ test('calendar weekdays are short English names in every language', async ({ pag
     await expect(page.locator('#calendarGrid .cal-weekday')).toHaveText(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
 });
 
-test('no page has a bottom navigation bar; every page but home has the round Home button', async ({ page }) => {
+test('home has the dock; every other page has the round Home button', async ({ page }) => {
     const errors = collectErrors(page);
     await isolate(page, { universalis: 'fail' });
     await page.goto('index.html');
     await expect(page.locator('nav[aria-label="Main Navigation"], .bottom-nav')).toHaveCount(0);
     await expect(page.locator('.ipray-home-btn')).toHaveCount(0);
+    await expect(page.locator('header[role="banner"], .app-bar')).toHaveCount(0);
+    await expect(page.locator('.dock .dock-item')).toHaveCount(5);
+    await expect(page.locator('.dock')).toBeInViewport();
+    await page.click('#dockPrayers');
+    await expect(page.locator('#prayersSheet')).toBeVisible();
     for (const url of ['pages/via-cruce.html', 'pages/mwaka1.html', 'pages/jumatano2.html', 'pages/amefufuka/031-amefufuka.html']) {
         await page.goto(url);
         await expect(page.locator('nav[aria-label="Main Navigation"], .bottom-nav')).toHaveCount(0);
