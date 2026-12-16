@@ -51,6 +51,15 @@
                 <h1 id="appTitle">ipray</h1>
                 <p id="appSubtitle">Your Prayer Companion</p>
             </div>
+            <!-- Light/dark mode toggle: placed on top before the Mary icon -->
+            <button type="button" id="darkModeQuickToggle" class="home-theme-btn" aria-label="Toggle dark mode">
+                <svg id="darkModeIconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <svg id="darkModeIconMoon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            </button>
             <img class="season-img" src="assets/images/maria-mdogo.jpg" alt="Liturgical Season" fetchpriority="high" decoding="async">
         </header>
 
@@ -402,34 +411,6 @@
             </div>
         </div>
 
-        <!-- Dock: the home page's navigation, including the former top bar's buttons -->
-        <nav class="dock" aria-label="App" data-fixed-text-size>
-            <a class="dock-item" href="index.html" id="dockHome" aria-current="page">
-                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/></svg></span>
-                <span data-translate="home">Home</span>
-            </a>
-            <button class="dock-item" type="button" id="dockPrayers" aria-haspopup="dialog" aria-controls="prayersSheet">
-                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></span>
-                <span data-translate="prayers">Prayers</span>
-            </button>
-            <a class="dock-item" href="pages/calendar.html">
-                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v4m8-4v4M4 10h16M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg></span>
-                <span data-translate="calendar">Calendar</span>
-            </a>
-            <button class="dock-item" type="button" id="darkModeQuickToggle" aria-label="Toggle dark mode">
-                <span class="dock-icon"><svg id="darkModeIconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <svg id="darkModeIconMoon" class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg></span>
-                <span data-translate="theme">Theme</span>
-            </button>
-            <button class="dock-item" type="button" id="optionsToggle" aria-expanded="false" aria-controls="optionsPanel">
-                <span class="dock-icon"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
-                <span data-translate="options">Options</span>
-            </button>
-        </nav>
 
         <!-- Accessibility Menu -->
         <div id="accessibilityMenu" class="home-a11y fixed right-4 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 z-50 hidden" role="dialog" aria-labelledby="accessibilityMenu">
@@ -484,20 +465,12 @@
     <!-- Main JavaScript -->
     <script src="js/liturgical-calendar.js" defer></script>
     <script src="js/index.js" defer></script>
-    <script>
-        (function () {
-            var btn = document.getElementById('darkModeQuickToggle');
-            if (!btn) return;
-            btn.addEventListener('click', function () {
-                window.IPrayTheme.toggle();
-            });
-        })();
-    </script>
     <!-- Options top sheet toggle: slides down from the app bar, mirroring the prayers sheet -->
     <script>
         (function () {
             var panel = document.getElementById('optionsPanel');
-            var openBtn = document.getElementById('optionsToggle');
+            // The round button at the bottom opens the options (chaguo) panel directly.
+            var openBtn = document.getElementById('bottomMenuBtn');
             var closeBtn = document.getElementById('closeOptionsPanel');
             if (!panel) return;
 
@@ -688,15 +661,36 @@
             });
         })();
     </script>
-    <script>
-        document.getElementById('dockPrayers').addEventListener('click', function () {
-            document.getElementById('prayersNavBtn').click();
-        });
-        document.getElementById('dockHome').addEventListener('click', function (e) {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    </script>
+        <!-- Round button at the bottom: opens the options (chaguo) panel directly -->
+        <button type="button" id="bottomMenuBtn" class="bottom-menu-btn" aria-label="Open options">
+            <svg class="bottom-menu-icon" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+
+        <!-- Top bar theme button: only switches light/dark mode -->
+        <script>
+            (function () {
+                var btn = document.getElementById('darkModeQuickToggle');
+                if (!btn) return;
+                btn.addEventListener('click', function () {
+                    window.IPrayTheme.toggle();
+                });
+            })();
+        </script>
+
+        <!-- Bottom round button: opens the options (chaguo) panel directly -->
+        <script>
+            (function () {
+                var btn = document.getElementById('bottomMenuBtn');
+                var panel = document.getElementById('optionsPanel');
+                if (!btn || !panel) return;
+                btn.addEventListener('click', function () {
+                    panel.classList.remove('hidden');
+                    requestAnimationFrame(function () { panel.classList.add('open'); });
+                    document.body.classList.add('overflow-hidden');
+                    btn.setAttribute('aria-expanded', 'true');
+                });
+            })();
+        </script>
     <script src="js/prevent-zoom.js" defer></script>
 </body>
 </html>

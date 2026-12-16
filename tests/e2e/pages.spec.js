@@ -53,17 +53,21 @@ test('calendar weekdays are short English names in every language', async ({ pag
     await expect(page.locator('#calendarGrid .cal-weekday')).toHaveText(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
 });
 
-test('home has the dock; every other page has the round Home button', async ({ page }) => {
+test('home opens its navigation from a round button; every other page has the round Home button', async ({ page }) => {
     const errors = collectErrors(page);
     await isolate(page, { universalis: 'fail' });
     await page.goto('index.html');
     await expect(page.locator('nav[aria-label="Main Navigation"], .bottom-nav')).toHaveCount(0);
     await expect(page.locator('.ipray-home-btn')).toHaveCount(0);
     await expect(page.locator('header[role="banner"], .app-bar')).toHaveCount(0);
-    await expect(page.locator('.dock .dock-item')).toHaveCount(5);
-    await expect(page.locator('.dock')).toBeInViewport();
-    await page.click('#dockPrayers');
-    await expect(page.locator('#prayersSheet')).toBeVisible();
+    // Home page: no bottom dock; a round button at the bottom opens the
+    // options (chaguo) panel directly, and the theme button in the top bar
+    // (before the Mary icon) only switches light/dark mode.
+    await expect(page.locator('.dock-root, #dockToggle, #dockPrayers')).toHaveCount(0);
+    await expect(page.locator('#bottomMenuBtn')).toBeVisible();
+    await expect(page.locator('#darkModeQuickToggle')).toBeVisible();
+    await page.click('#bottomMenuBtn');
+    await expect(page.locator('#optionsPanel')).toBeVisible();
     for (const url of ['pages/via-cruce.html', 'pages/mwaka1.html', 'pages/jumatano2.html', 'pages/amefufuka/031-amefufuka.html']) {
         await page.goto(url);
         await expect(page.locator('nav[aria-label="Main Navigation"], .bottom-nav')).toHaveCount(0);
@@ -136,9 +140,10 @@ test('the Options button holds Home, Prayers, Calendar and Settings', async ({ p
     await isolate(page, { universalis: 'fail' });
     await setLanguage(page, 'en');
 
-    // Home page: the Options sheet's "Go to" section
+    // Home page: the Options sheet's "Go to" section, opened directly from the
+    // round button at the bottom
     await page.goto('index.html');
-    await page.click('#optionsToggle');
+    await page.click('#bottomMenuBtn');
     const goTo = page.locator('#optionsPanel .options-section').first();
     await expect(goTo.locator('.options-quicklink-label')).toHaveText(['Home', 'Prayers', 'Calendar', 'Settings']);
     await goTo.locator('#prayersNavBtn').click();
@@ -178,7 +183,7 @@ test('the Options sheet sets the size of the home cards, and the size is kept', 
     await expect(html).toHaveAttribute('data-card-size', 'medium');
     const medium = await heights();
 
-    await page.click('#optionsToggle');
+    await page.click('#bottomMenuBtn');
     const group = page.locator('#optionsPanel .options-card-size');
     await expect(group.locator('#optionsCardSizeLabel')).toHaveText('Ukubwa wa kadi');
     await expect(group.locator('button')).toHaveText(['Ndogo', 'Wastani', 'Kubwa']);
