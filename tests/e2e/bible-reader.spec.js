@@ -36,6 +36,7 @@ test('a chapter read once opens again offline, and the next one is fetched ahead
     const calls = await serveBible(page);
     await page.goto('pages/bibilia-reader.html?book=nt-01&chapter=1');
     await expect(page.locator('#bibleContent')).toContainText('Kitabu 40 sura 1');
+    await expect(page.locator('#bibleContent')).toHaveCSS('color', 'rgb(255, 255, 255)');
     // Chapter 2 is fetched in the background
     await expect.poll(() => calls.some((c) => c.chapter === '2')).toBe(true);
 

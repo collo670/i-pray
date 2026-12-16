@@ -77,6 +77,21 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #fff;
         }
+        /* Keep Bible reader copy readable against the light-mode vintage
+           gradient, but preserve the existing dark-mode palette. */
+        :root:not(.dark) #pageTitle,
+        :root:not(.dark) #pageSubtitle,
+        :root:not(.dark) #bookTitle,
+        :root:not(.dark) #bibleContent,
+        :root:not(.dark) .bible-loading p,
+        :root:not(.dark) #bibleError {
+            color: #fff;
+        }
+        :root:not(.dark) #chapterSelect {
+            color: #fff;
+            background: rgba(62, 21, 23, 0.72);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
         #bibleContent { scroll-margin-top: 4rem; }
     </style>
     <script src="../js/logo-loader.js"></script>
