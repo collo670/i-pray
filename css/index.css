@@ -1,7 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-    --primary-color: linear-gradient(135deg, #035313 0%, #e7d7dc 50%, #62acdd 100%);
+    /* Root color of the app: the index page background (--index-blend), so the
+       root color matches the home page background. */
+    --primary-color: var(--index-blend);
 
     /* Design tokens */
     --font-body: 'Cormorant Garamond', Georgia, serif;
@@ -10,11 +12,10 @@
     --font-sans: 'Cormorant Garamond', Georgia, serif;
 
     /* Index page background: slanted (135deg, top-left to bottom-right)
-       maroon #7c2133 -> sky blue #87ceeb -> the original green #035313 (the
-       green stop of the gradient this page started with, see
-       --primary-color above). Maroon and green each hold solid over their
-       corner (22%); the sky blue only peaks briefly in the middle, so it
-       fades away on both sides. */
+       maroon #7c2133 -> sky blue #87ceeb -> green #035313. Maroon and green
+       each hold solid over their corner (22%); the sky blue only peaks
+       briefly in the middle, so it fades away on both sides. This is also the
+       app root color (--primary-color) above. */
     --index-blend: linear-gradient(135deg, #7c2133 0%, #7c2133 22%, #87ceeb 50%, #035313 78%, #035313 100%);
 
     --surface-0: #f7faf9;
@@ -835,10 +836,10 @@ header[role="banner"]::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--nav-maroon, #7c2133) url("../assets/images/maria/maria 1.jpg") top center/cover no-repeat;
+    background: transparent;
     border-bottom: 1px solid rgba(243, 205, 137, 0.16);
     border-radius: 0 0 1.4rem 1.4rem;
-    box-shadow: 0 8px 24px rgba(56, 15, 22, 0.24);
+    box-shadow: none;
     z-index: -1;
 }
 .app-bar::after,
@@ -846,7 +847,7 @@ header[role="banner"]::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(124, 33, 51, 0.55);
+    background: transparent;
     border-radius: 0 0 1.4rem 1.4rem;
     z-index: 0;
 }
@@ -2323,10 +2324,9 @@ body.page-index .home-head h1 { margin: 0; font-size: 2.6rem; line-height: 1; fo
     justify-content: space-between;
     gap: 0.35rem;
     text-align: left;
-    border: 1px solid rgba(124, 33, 51, 0.16);
+    border: 1px solid rgba(240, 201, 106, 0.28);
     border-radius: 1.5rem;
 }
-:root.dark #homeTiles .home-tile { border-color: rgba(240, 201, 106, 0.28); }
 
 .home-a11y { bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 

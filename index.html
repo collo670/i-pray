@@ -102,7 +102,7 @@
                      tiles stay square. -->
                 <div id="homeTiles" class="home-tiles">
                     <!-- Daily Prayers Card: opens a menu of the Liturgy of the Hours prayers -->
-                    <button type="button" id="dailyPrayersCard" class="home-tile rounded-2xl bg-white dark:bg-gray-800 shadow-lg card-hover transition-all duration-300" aria-haspopup="dialog" aria-controls="dailyPrayersSheet">
+                    <button type="button" id="dailyPrayersCard" class="home-tile rounded-2xl bg-gray-800 shadow-lg card-hover transition-all duration-300" aria-haspopup="dialog" aria-controls="dailyPrayersSheet">
                         <span class="home-tile-icon bg-gradient-to-br from-indigo-600 to-blue-600 text-white" aria-hidden="true">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4M10 4h4" />
@@ -112,42 +112,42 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14h.01M16 14h.01" />
                             </svg>
                         </span>
-                        <h3 class="home-tile-title font-bold text-gray-800 dark:text-gray-100" data-translate="dailyPrayers">Sala za Kanisa</h3>
+                        <h3 class="home-tile-title font-bold text-white" data-translate="dailyPrayers">Sala za Kanisa</h3>
                         <p class="home-tile-desc" data-translate="dailyPrayersDesc">Masifu ya Asubuhi, Ofisi ya Masomo, Sala ya Mchana na Masifu ya Jioni</p>
                     </button>
 
                     <!-- Daily Readings Card: opens the Mass readings viewer for any day -->
-                    <a id="dailyReadingsCard" href="pages/daily-readings.html" class="home-tile rounded-2xl bg-white dark:bg-gray-800 shadow-lg card-hover transition-all duration-300">
+                    <a id="dailyReadingsCard" href="pages/daily-readings.html" class="home-tile rounded-2xl bg-gray-800 shadow-lg card-hover transition-all duration-300">
                         <span class="home-tile-icon bg-gradient-to-br from-purple-600 to-pink-600 text-white" aria-hidden="true">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                             </svg>
                         </span>
-                        <h3 class="home-tile-title font-bold text-gray-800 dark:text-gray-100" data-translate="dailyReadings">Masomo ya Siku</h3>
+                        <h3 class="home-tile-title font-bold text-white" data-translate="dailyReadings">Masomo ya Siku</h3>
                         <p class="home-tile-desc" data-translate="dailyReadingsDesc">Masomo ya Misa ya kila siku, kwa mpangilio wa Misa</p>
                     </a>
 
                     <!-- Bibilia Takatifu Card: opens a pop-up to choose Agano la Kale or
                          Agano Jipya, then that testament's books -->
-                    <button type="button" id="bibliaTakatifuCard" class="home-tile rounded-2xl bg-white dark:bg-gray-800 shadow-lg card-hover transition-all duration-300" aria-haspopup="dialog" aria-controls="bibliaTakatifuSheet">
+                    <button type="button" id="bibliaTakatifuCard" class="home-tile rounded-2xl bg-gray-800 shadow-lg card-hover transition-all duration-300" aria-haspopup="dialog" aria-controls="bibliaTakatifuSheet">
                         <span class="home-tile-icon biblia-card-icon" aria-hidden="true">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7.5v9" />
                             </svg>
                         </span>
-                        <h3 class="home-tile-title font-bold text-gray-800 dark:text-gray-100" data-translate="bibiliaTakatifu">Bibilia Takatifu</h3>
+                        <h3 class="home-tile-title font-bold text-white" data-translate="bibiliaTakatifu">Bibilia Takatifu</h3>
                         <p class="home-tile-desc" data-translate="bibiliaTakatifuDesc">Agano la Kale na Agano Jipya, vitabu vyote kwa Kiswahili</p>
                     </button>
 
                     <!-- Amefufuka Card: the songbook, listed by page with words and chords -->
-                    <a id="amefufukaCard" href="pages/amefufuka.html" class="home-tile rounded-2xl bg-white dark:bg-gray-800 shadow-lg card-hover transition-all duration-300">
+                    <a id="amefufukaCard" href="pages/amefufuka.html" class="home-tile rounded-2xl bg-gray-800 shadow-lg card-hover transition-all duration-300">
                         <span class="home-tile-icon amefufuka-card-icon" aria-hidden="true">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                             </svg>
                         </span>
-                        <h3 class="home-tile-title font-bold text-gray-800 dark:text-gray-100">Amefufuka</h3>
+                        <h3 class="home-tile-title font-bold text-white">Amefufuka</h3>
                         <p class="home-tile-desc" data-translate="amefufukaDesc">Nyimbo za Njia ya Neokatekumenato, maneno na chords kwa kurasa</p>
                     </a>
                 </div>
