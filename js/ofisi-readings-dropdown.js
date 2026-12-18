@@ -281,7 +281,7 @@
             gospelFrame.title = 'Injili ya Siku';
 
             function handleGospelMessage(event) {
-                if (event.source !== gospelFrame.contentWindow || event.origin !== window.location.origin) return;
+                if (event.source !== gospelFrame.contentWindow) return;
                 if (!event.data || event.data.type !== 'daily-gospel-content') return;
                 window.removeEventListener('message', handleGospelMessage);
 
@@ -326,6 +326,12 @@
             if (open && !gospelFrame && !gospelPanel.querySelector('.gospel-inline-reading')) loadGospel();
         });
 
+        // Opening "GUSA KUONA OFISI YA MASOMO" should also fetch and show
+        // today's Gospel inline, instead of requiring a second tap.
+        gospelLink.setAttribute('aria-expanded', 'true');
+        gospelPanel.hidden = false;
+        loadGospel();
+
         if (window.SomoLaKwanzaBible && window.SomoLaKwanzaBible.init) {
             window.SomoLaKwanzaBible.init();
         }
@@ -345,19 +351,29 @@
 
         var today = new Date();
         var info = calendar.today(today, 'sw');
-        if (info.season !== 'Ordinary Time' || !info.weekNum || info.weekNum > 34) {
+        var readingsUrl;
+        var seasonWeekData;
+        if (info.season === 'Advent' && info.weekNum) {
+            readingsUrl = '../data/office-readings-sw/advent-christmas.json';
+            seasonWeekData = 'advent';
+        } else if (info.season === 'Ordinary Time' && info.weekNum && info.weekNum <= 34) {
+            readingsUrl = '../data/office-readings-sw/week-' + info.weekNum + '.json';
+        } else {
             panel.dataset.loaded = 'error';
             setStatus('Masomo haya ya Kiswahili hayapatikani kwa kipindi hiki cha liturujia.');
             return;
         }
 
-        fetch('../data/office-readings-sw/week-' + info.weekNum + '.json')
+        fetch(readingsUrl)
             .then(function (response) {
                 if (!response.ok) throw new Error('Reading data unavailable');
                 return response.json();
             })
             .then(function (weekData) {
-                var dayData = findDay(weekData.days || {}, DAY_KEYS[today.getDay()]);
+                var days = seasonWeekData
+                    ? ((weekData[seasonWeekData] || {})[info.weekNum] || {})
+                    : (weekData.days || {});
+                var dayData = findDay(days, DAY_KEYS[today.getDay()]);
                 if (!dayData || !dayData.firstReading || !dayData.secondReading) {
                     throw new Error('Readings unavailable');
                 }

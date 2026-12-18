@@ -168,15 +168,14 @@ body.masifu-modern .container > hr {
 
 body.masifu-modern .antiphon {
     background: rgba(139, 0, 0, 0.06);
-    border-left: 3px solid #8B0000;
-    border-radius: 0 10px 10px 0;
+    border-left: none;
+    border-radius: 10px;
     padding: 0.6rem 0.85rem;
     margin: 0.9rem 0;
 }
 
 body.masifu-modern.dark-mode .antiphon {
     background: rgba(255, 160, 122, 0.09);
-    border-left-color: #FFA07A;
 }
 
 body.masifu-modern.dark-mode .verse,
@@ -281,7 +280,13 @@ body.dark-mode .maombi .intercession-response {
 /* ---- Readings --------------------------------------------------------- */
 
 body.masifu-modern .reading {
-    border-radius: 0 10px 10px 0;
+    border-radius: 10px;
+    border-left: none;
+}
+
+body.masifu-modern .reading,
+body.masifu-topbar .reading {
+    border-left: none;
 }
 
 /* ---- Dark mode toggle button ------------------------------------------ */
@@ -382,7 +387,7 @@ body.masifu-modern .ofisi-link-container {
 
 body.masifu-modern .ofisi-link,
 body.masifu-topbar .ofisi-link {
-    color: #8B0000;
+    color: #d4af37;
     text-decoration: none;
     font-weight: 600;
     font-size: 1.05em;
@@ -397,7 +402,7 @@ body.masifu-modern .ofisi-link:hover,
 body.masifu-modern .ofisi-link:focus,
 body.masifu-topbar .ofisi-link:hover,
 body.masifu-topbar .ofisi-link:focus {
-    color: #A52A2A;
+    color: #b8860b;
     text-decoration: underline;
 }
 
@@ -424,7 +429,7 @@ body.masifu-topbar .gospel-link-container {
 
 body.masifu-modern .gospel-link,
 body.masifu-topbar .gospel-link {
-    color: #8B0000;
+    color: #d4af37;
     text-decoration: none;
     font-weight: 600;
     font-size: 1.05em;
@@ -439,7 +444,7 @@ body.masifu-modern .gospel-link:hover,
 body.masifu-modern .gospel-link:focus,
 body.masifu-topbar .gospel-link:hover,
 body.masifu-topbar .gospel-link:focus {
-    color: #A52A2A;
+    color: #b8860b;
     text-decoration: underline;
 }
 
