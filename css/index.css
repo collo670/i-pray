@@ -1608,6 +1608,9 @@ body.prayer-topbar .nav-links a:focus-visible {
     background: var(--index-page-bg);
     color: #f0c96a;
 }
+:root.dark #homeTiles .home-tile-icon {
+    color: #f0c96a;
+}
 
 .home-tile-icon svg {
     width: 70%;
