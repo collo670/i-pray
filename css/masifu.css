@@ -64,6 +64,12 @@ body.masifu-modern h1 {
     margin: 0.75rem 0 0.5rem;
 }
 
+/* Keep the page header from growing beyond 140% while the prayer body
+   continues to use the app-wide text-size setting (up to 170%). */
+body.masifu-modern .container > h1 {
+    font-size: calc(1.6em * var(--masifu-header-scale, 1));
+}
+
 body.masifu-modern h2 {
     font-size: 1.2em;
     letter-spacing: 0.04em;
@@ -93,6 +99,11 @@ body.masifu-modern h3 {
     border: 1px solid rgba(139, 0, 0, 0.35);
     color: #8B0000;
     background: rgba(139, 0, 0, 0.05);
+}
+
+/* Advent's "Leo: Kipindi cha Majilio" badge stays yellow in light mode. */
+body:not(.dark-mode) .masifu-season-badge span.season-majilio {
+    color: #f0c96a;
 }
 
 body.dark-mode .masifu-season-badge span {

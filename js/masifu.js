@@ -311,6 +311,7 @@
         dot.className = 'dot ' + ctx.color;
         pill.appendChild(dot);
         pill.appendChild(document.createTextNode('Leo: ' + ctx.name));
+        pill.classList.add('season-' + ctx.key);
         badge.replaceChildren(pill);
     }
 
@@ -410,6 +411,16 @@
     // multiplies its font-size by, instead of scaling the root <html>
     // font-size: the navbar sits outside .container as a sibling, so it stays
     // a fixed size while only the prayer text grows and shrinks.
+    function syncHeaderTextScale() {
+        if (!window.IPrayTextSize) return;
+        const scale = window.IPrayTextSize.get();
+        // The container has already been scaled by `scale`. Cancel enough of
+        // that scaling to keep the page header at 100-140%, while leaving all
+        // psalm/prayer text at the app-wide scale.
+        const headerScale = Math.min(scale, 1.4) / scale;
+        document.documentElement.style.setProperty('--masifu-header-scale', String(headerScale));
+    }
+
     function setupTextControls() {
         if (!window.IPrayTextSize) return;
         const ctl = window.IPrayTextSize.createControl({
@@ -417,6 +428,8 @@
             buttonClass: { dec: 'tc-dec', reset: 'tc-reset', inc: 'tc-inc' }
         });
         document.body.appendChild(ctl);
+        syncHeaderTextScale();
+        window.addEventListener('ipray:textsizechange', syncHeaderTextScale);
     }
 
     // ---- Init -------------------------------------------------------------------
