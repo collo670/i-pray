@@ -32,12 +32,29 @@
             --primary-color:linear-gradient(135deg, #035313 0%, #e7d7dc 50%, #62acdd 100%);
         }
 
+        html,
+        body {
+            background: #152927;
+        }
+
+        html.dark,
+        html.dark body {
+            background: #111827;
+        }
+
         body {
             font-family: 'Cormorant Garamond', Georgia, serif;
-            background-color: #f5f5f5;
             color: #1a1a1a;
             transition: all 0.3s ease;
             text-align: justify;
+        }
+
+        body.bg-gradient-vintage {
+            background: #152927 !important;
+        }
+
+        :root.dark body.bg-gradient-vintage {
+            background: #111827 !important;
         }
 
 

@@ -1517,6 +1517,7 @@ body.prayer-topbar .nav-links a:focus-visible {
    Accent colour follows the liturgical colour set via data-color by index.js
    --------------------------------------------------------------------------- */
 .liturgical-card {
+    margin-top: 0.75rem;
     border-radius: var(--radius-xl);
     padding: var(--card-pad-y) clamp(1rem, 4.5vw, 1.5rem);
     background: var(--lit-bg, var(--glass-bg));
