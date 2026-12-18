@@ -82,7 +82,7 @@
         details.className = 'masifu-prayer-timer-details';
         var label = document.createElement('p');
         label.className = 'masifu-prayer-timer-label';
-        label.textContent = 'SALA YA KIMYA';
+        label.textContent = 'SALA YA MOYO';
         var display = document.createElement('div');
         display.className = 'masifu-prayer-timer-display';
         display.setAttribute('role', 'timer');
@@ -108,6 +108,61 @@
         timer.appendChild(details);
         timer.appendChild(actions);
 
+        var overlay = document.createElement('div');
+        overlay.className = 'masifu-prayer-overlay';
+        overlay.hidden = true;
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'SALA YA MOYO timer');
+
+        var overlayBackdrop = document.createElement('div');
+        overlayBackdrop.className = 'masifu-prayer-overlay-backdrop';
+        var overlayCard = document.createElement('div');
+        overlayCard.className = 'masifu-prayer-overlay-card';
+        var overlayLabel = document.createElement('p');
+        overlayLabel.className = 'masifu-prayer-overlay-label';
+        overlayLabel.textContent = 'SALA YA MOYO';
+        var overlayDisplay = document.createElement('div');
+        overlayDisplay.className = 'masifu-prayer-overlay-display';
+        overlayDisplay.setAttribute('role', 'timer');
+        overlayDisplay.setAttribute('aria-live', 'off');
+        var overlayActions = document.createElement('div');
+        overlayActions.className = 'masifu-prayer-overlay-actions';
+        var overlayButton = document.createElement('button');
+        overlayButton.type = 'button';
+        overlayButton.className = 'masifu-prayer-overlay-action masifu-prayer-overlay-main';
+        var overlayStopButton = document.createElement('button');
+        overlayStopButton.type = 'button';
+        overlayStopButton.className = 'masifu-prayer-overlay-action masifu-prayer-overlay-stop';
+        overlayStopButton.textContent = 'STOP';
+        overlayStopButton.hidden = true;
+        var overlayCloseButton = document.createElement('button');
+        overlayCloseButton.type = 'button';
+        overlayCloseButton.className = 'masifu-prayer-overlay-close';
+        overlayCloseButton.setAttribute('aria-label', 'Close timer overlay');
+        overlayCloseButton.textContent = '×';
+        overlayActions.appendChild(overlayButton);
+        overlayActions.appendChild(overlayStopButton);
+        overlayCard.appendChild(overlayCloseButton);
+        overlayCard.appendChild(overlayLabel);
+        overlayCard.appendChild(overlayDisplay);
+        overlayCard.appendChild(overlayActions);
+        overlay.appendChild(overlayBackdrop);
+        overlay.appendChild(overlayCard);
+        document.body.appendChild(overlay);
+        overlayButton.textContent = 'START';
+        overlayDisplay.textContent = formatTime(duration);
+
+        function openOverlay() {
+            overlay.hidden = false;
+            document.body.classList.add('masifu-prayer-overlay-open');
+        }
+
+        function closeOverlay() {
+            overlay.hidden = true;
+            document.body.classList.remove('masifu-prayer-overlay-open');
+        }
+
         function formatTime(seconds) {
             var minutes = Math.floor(seconds / 60);
             var remainder = seconds % 60;
@@ -123,6 +178,9 @@
             button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg><span>' + text + '</span>';
             button.setAttribute('aria-label', accessibleLabel);
             stopButton.hidden = !showStop;
+            overlayButton.textContent = text;
+            overlayButton.setAttribute('aria-label', accessibleLabel);
+            overlayStopButton.hidden = !showStop;
         }
 
         function scheduleAlarm(endTime) {
@@ -181,6 +239,7 @@
         function updateTimer() {
             remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
             display.textContent = formatTime(remaining);
+            overlayDisplay.textContent = formatTime(remaining);
             if (remaining > 0) return;
 
             window.clearInterval(interval);
@@ -196,12 +255,15 @@
             cancelAlarm = null;
             remaining = duration;
             display.textContent = formatTime(remaining);
+            overlayDisplay.textContent = formatTime(remaining);
             state = 'idle';
             setButtonState('play', 'START', 'Start 15 minute timer', false);
+            closeOverlay();
         }
 
         display.textContent = formatTime(remaining);
         button.addEventListener('click', function () {
+            openOverlay();
             if (state === 'ringing') {
                 resetTimer();
                 return;
@@ -218,6 +280,7 @@
                 if (cancelAlarm) cancelAlarm();
                 cancelAlarm = null;
                 display.textContent = formatTime(remaining);
+                overlayDisplay.textContent = formatTime(remaining);
                 state = 'paused';
                 setButtonState('play', 'CONTINUE', 'Continue 15 minute timer', true);
                 return;
@@ -232,6 +295,10 @@
         });
 
         stopButton.addEventListener('click', resetTimer);
+        overlayButton.addEventListener('click', function () { button.click(); });
+        overlayStopButton.addEventListener('click', resetTimer);
+        overlayCloseButton.addEventListener('click', closeOverlay);
+        overlayBackdrop.addEventListener('click', closeOverlay);
 
         return timer;
     }
