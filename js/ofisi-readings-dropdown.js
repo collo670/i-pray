@@ -418,13 +418,36 @@
 
         var today = new Date();
         var info = calendar.today(today, 'sw');
+        var pad2 = function (number) {
+            return String(number).padStart(2, '0');
+        };
+        var dayKey = DAY_KEYS[today.getDay()];
+
+        function adventChristmasDay(data) {
+            if (!data) return null;
+            var dateKey = pad2(today.getMonth() + 1) + '-' + pad2(today.getDate());
+            var celebration = calendar.celebrationFor ? calendar.celebrationFor(today, 'sw') : null;
+            if (info.season === 'Advent') {
+                if (today.getDay() === 0) return ((data.advent || {})[info.weekNum] || {}).dominika || null;
+                if (today.getMonth() === 11 && today.getDate() >= 17) return (data.dated || {})[dateKey] || null;
+                return ((data.advent || {})[info.weekNum] || {})[dayKey] || null;
+            }
+            if (celebration && celebration.id === 'holy-family') return data.holyFamily || null;
+            if (celebration && celebration.id === 'baptism') return data.baptism || null;
+            if (today.getDay() === 0 && !(celebration && celebration.type === 'Solemnity')) return null;
+            return (data.dated || {})[dateKey] || null;
+        }
+
         var readingsUrl;
-        var seasonWeekData;
-        if (info.season === 'Advent' && info.weekNum) {
+        var getDayData;
+        if (info.season === 'Advent' || info.season === 'Christmas') {
             readingsUrl = '../data/office-readings-sw/advent-christmas.json';
-            seasonWeekData = 'advent';
+            getDayData = adventChristmasDay;
         } else if (info.season === 'Ordinary Time' && info.weekNum && info.weekNum <= 34) {
             readingsUrl = '../data/office-readings-sw/week-' + info.weekNum + '.json';
+            getDayData = function (weekData) {
+                return findDay((weekData.days || {}), dayKey);
+            };
         } else {
             panel.dataset.loaded = 'error';
             setStatus('Masomo haya ya Kiswahili hayapatikani kwa kipindi hiki cha liturujia.');
@@ -437,10 +460,7 @@
                 return response.json();
             })
             .then(function (weekData) {
-                var days = seasonWeekData
-                    ? ((weekData[seasonWeekData] || {})[info.weekNum] || {})
-                    : (weekData.days || {});
-                var dayData = findDay(days, DAY_KEYS[today.getDay()]);
+                var dayData = getDayData(weekData);
                 if (!dayData || !dayData.firstReading || !dayData.secondReading) {
                     throw new Error('Readings unavailable');
                 }
