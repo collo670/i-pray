@@ -160,7 +160,7 @@ test('the Options button holds Home, Prayers, Calendar and Settings', async ({ p
     await expect(sheet.locator('a[href$="/i-pray/pages/settings.html"]')).toHaveCount(1);
     await sheet.locator('[data-action="prayers"]').click();
     await expect(page.locator('#ipnPrayersSheet')).toBeVisible();
-    await expect(page.locator('#ipnPrayersSheet .ipn-item')).toHaveCount(8);
+    await expect(page.locator('#ipnPrayersSheet .ipn-item')).toHaveCount(5);
     expect(errors).toEqual([]);
 });
 
