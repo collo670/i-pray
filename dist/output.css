@@ -1118,9 +1118,6 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
-  .text-amber-500 {
-    color: var(--color-amber-500);
-  }
   .text-black {
     color: var(--color-black);
   }
@@ -1165,9 +1162,6 @@
   }
   .text-green-800 {
     color: var(--color-green-800);
-  }
-  .text-indigo-500 {
-    color: var(--color-indigo-500);
   }
   .text-orange-500 {
     color: var(--color-orange-500);
