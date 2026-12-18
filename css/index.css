@@ -16,7 +16,6 @@
        each hold solid over their corner (22%); the sky blue only peaks
        briefly in the middle, so it fades away on both sides. This is also the
        app root color (--primary-color) above. */
-    --index-blend: linear-gradient(135deg, #7c2133 0%, #7c2133 22%, #87ceeb 50%, #035313 78%, #035313 100%);
     --index-page-bg: #152927;
 
     --surface-0: #f7faf9;
@@ -24,7 +23,7 @@
     --surface-2: #e2ecea;
     --text-primary: #1b2422;
     --text-secondary: #52645f;
-    --border-subtle: rgba(111, 157, 153, 0.28);
+    --border-subtle: rgba(54, 105, 101, 0.28);
 
     --brand-purple: #7c2133;
     --brand-pink: #8b3046;
