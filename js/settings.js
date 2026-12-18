@@ -173,7 +173,7 @@ function updateManifestThemeColor() {
             themeColor = isDark ? '#111827' : '#F8F9FA';
             break;
         default:
-            themeColor = isDark ? '#111827' : '#7c2133';
+            themeColor = isDark ? '#111827' : '#152927';
     }
 
     document.querySelector('meta[name="theme-color"]').setAttribute('content', themeColor);

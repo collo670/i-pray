@@ -149,6 +149,10 @@ body.page-index .text-xl { font-size: calc(1.35rem * var(--ipray-text-scale, 1))
 body.page-index.bg-gradient-vintage {
     background-color: var(--index-page-bg);
 }
+:root:not(.dark) body.page-index,
+:root:not(.dark) body.page-index.bg-gradient-vintage {
+    background: #152927 !important;
+}
 :root.dark body.page-index.bg-gradient-vintage {
     background-color: var(--index-page-bg);
 }
