@@ -117,7 +117,7 @@ body.page-index h1 { font-size: calc(1.9rem * var(--ipray-text-scale, 1)); }
 body.page-index h2 { font-size: calc(1.5rem * var(--ipray-text-scale, 1)); }
 body.page-index h3 { font-size: calc(1.3rem * var(--ipray-text-scale, 1)); }
 body.page-index .app-bar-brand h1 {
-    font-size: 2.2rem !important;
+    font-size: clamp(1.35rem, 7vw, 2.2rem) !important;
     line-height: 1.1;
 }
 
@@ -881,12 +881,20 @@ header[role="banner"]::after {
     font-weight: 700;
     letter-spacing: 0.02em;
     text-shadow: 0 1px 2px rgba(35, 6, 12, 0.38);
+    white-space: nowrap;
+}
+
+.app-bar-brand h2,
+.app-bar-brand .brand-title,
+.app-bar-brand .brand-subtitle {
+    white-space: nowrap;
 }
 
 .app-bar-brand p {
     margin: 0.15rem 0 0;
     color: rgba(250, 232, 188, 0.9);
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .app-bar-btn {
@@ -934,18 +942,20 @@ body.prayer-topbar .app-bar-brand {
 body.prayer-topbar .app-bar-brand .brand-title {
     margin: 0;
     color: var(--topbar-gold, #f0c96a);
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-size: clamp(1.1rem, 5vw, 2rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 0.02em;
     text-shadow: 0 1px 2px rgba(35, 6, 12, 0.38);
+    white-space: nowrap;
 }
 
 body.prayer-topbar .app-bar-brand .brand-subtitle {
     margin: 0.15rem 0 0;
     color: rgba(250, 232, 188, 0.9);
-    font-size: 0.88rem;
+    font-size: clamp(0.65rem, 2.5vw, 0.88rem);
     font-weight: 600;
+    white-space: nowrap;
 }
 
 body.prayer-topbar .app-bar-actions {
@@ -1025,7 +1035,7 @@ body.prayer-topbar .hamburger.active span:nth-child(3) {
 body.prayer-topbar .nav-links {
     display: flex;
     justify-content: flex-end;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 0.3rem;
     list-style: none;
     margin: 0;
@@ -1040,11 +1050,12 @@ body.prayer-topbar .nav-links a {
     display: block;
     color: var(--topbar-gold, #f0c96a);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: clamp(0.72rem, 1.2vw, 0.9rem);
     font-weight: 600;
     padding: 0.65rem 0.9rem;
     border-radius: 0.8rem;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
 }
 
 body.prayer-topbar .nav-links a:hover,
@@ -1167,6 +1178,7 @@ body.prayer-topbar .nav-links a:focus-visible {
     padding: 8px 14px;
     border-radius: var(--radius-sm);
     display: block;
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -1591,10 +1603,6 @@ body.prayer-topbar .nav-links a:focus-visible {
 
 :root:not(.dark) #homeTiles .home-tile-icon {
     background: var(--index-page-bg);
-    color: #f0c96a;
-}
-
-:root.dark #homeTiles .home-tile-icon {
     color: #f0c96a;
 }
 

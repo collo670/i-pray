@@ -751,21 +751,23 @@ body.masifu-topbar .app-bar-brand .brand-title {
     width: 100%;
     margin: 0;
     color: var(--topbar-gold, #f0c96a);
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-size: clamp(1.1rem, 5vw, 2rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 0.02em;
     text-align: left;
     text-shadow: 0 1px 2px rgba(35, 6, 12, 0.38);
+    white-space: nowrap;
 }
 
 body.masifu-topbar .app-bar-brand .brand-subtitle {
     width: 100%;
     margin: 0.15rem 0 0;
     color: rgba(250, 232, 188, 0.9);
-    font-size: 0.88rem;
+    font-size: clamp(0.65rem, 2.5vw, 0.88rem);
     font-weight: 600;
     text-align: left;
+    white-space: nowrap;
 }
 
 body.masifu-topbar .app-bar-actions {
