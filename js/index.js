@@ -43,7 +43,7 @@ const translations = {
         carmenPrayer: "Prayer to Carmen Hernández",
         psalterWeek: "Psalter Week",
         subtitle: "Your Prayer Companion",
-        dailyPrayersDesc: "Morning Prayer, Office of Readings, Midday Prayer and Evening Prayer",
+        dailyPrayersDesc: "Morning Prayer",
         dailyReadingsDesc: "Mass readings for every day, in the order of the Mass",
         bibiliaTakatifuDesc: "Old and New Testaments, every book in Kiswahili",
         amefufukaDesc: "Songs of the Neocatechumenal Way, words and chords by page"
@@ -90,7 +90,7 @@ const translations = {
         carmenPrayer: "Sala kwa Carmen Hernández",
         psalterWeek: "Juma la Zaburi",
         subtitle: "Msaidizi wako Wa Sala",
-        dailyPrayersDesc: "Masifu ya Asubuhi, Ofisi ya Masomo, Sala ya Mchana na Masifu ya Jioni",
+        dailyPrayersDesc: "Masifu ya Asubuhi na Ofisi ya Masomo",
         dailyReadingsDesc: "Masomo ya Misa ya kila siku, kwa mpangilio wa Misa",
         bibiliaTakatifuDesc: "Agano la Kale na Agano Jipya, vitabu vyote kwa Kiswahili",
         amefufukaDesc: "Nyimbo za Njia ya Neokatekumenato, maneno na chords kwa kurasa"
@@ -136,7 +136,7 @@ const translations = {
         carmenPrayer: "Oración a Carmen Hernández",
         psalterWeek: "Semana del Salterio",
         subtitle: "Tu Compañero de Oración",
-        dailyPrayersDesc: "Oración de la Mañana, Oficio de Lectura, Oración del Mediodía y Vísperas",
+        dailyPrayersDesc: "Oración de la Mañana",
         dailyReadingsDesc: "Las lecturas de la Misa de cada día, en el orden de la Misa",
         bibiliaTakatifuDesc: "Antiguo y Nuevo Testamento, todos los libros en suajili",
         amefufukaDesc: "Cantos del Camino Neocatecumenal, letra y acordes por página"
@@ -182,7 +182,7 @@ const translations = {
         carmenPrayer: "Preghiera a Carmen Hernández",
         psalterWeek: "Settimana del Salterio",
         subtitle: "Il Tuo Compagno di Preghiera",
-        dailyPrayersDesc: "Lodi Mattutine, Ufficio delle Letture, Ora Media e Vespri",
+        dailyPrayersDesc: "Lodi Mattutine",
         dailyReadingsDesc: "Le letture della Messa di ogni giorno, nell'ordine della Messa",
         bibiliaTakatifuDesc: "Antico e Nuovo Testamento, tutti i libri in swahili",
         amefufukaDesc: "Canti del Cammino Neocatecumenale, testi e accordi per pagina"
@@ -228,7 +228,7 @@ const translations = {
         carmenPrayer: "Prière à Carmen Hernández",
         psalterWeek: "Semaine du Psautier",
         subtitle: "Votre Compagnon de Prière",
-        dailyPrayersDesc: "Laudes, Office des Lectures, Prière de Midi et Vêpres",
+        dailyPrayersDesc: "Laudes",
         dailyReadingsDesc: "Les lectures de la messe de chaque jour, dans l’ordre de la messe",
         bibiliaTakatifuDesc: "Ancien et Nouveau Testament, tous les livres en swahili",
         amefufukaDesc: "Chants du Chemin néocatéchuménal, paroles et accords par page"
@@ -274,7 +274,7 @@ const translations = {
         carmenPrayer: "Oração a Carmen Hernández",
         psalterWeek: "Semana do Saltério",
         subtitle: "Seu Companheiro de Oração",
-        dailyPrayersDesc: "Oração da Manhã, Ofício das Leituras, Oração do Meio-Dia e Vésperas",
+        dailyPrayersDesc: "Oração da Manhã",
         dailyReadingsDesc: "As leituras da Missa de cada dia, na ordem da Missa",
         bibiliaTakatifuDesc: "Antigo e Novo Testamento, todos os livros em suaíli",
         amefufukaDesc: "Cânticos do Caminho Neocatecumenal, letra e acordes por página"
@@ -364,13 +364,15 @@ function initAccessibility() {
 const PRAYER_MENU = [
     { id: 'lauds', key: 'morningPrayer', icon: 'fa-sun', iconColor: 'text-yellow-500', type: 'hours', suffix: '' },
     { id: 'scripture', key: 'officeOfReadings', icon: 'fa-book-open', iconColor: 'text-orange-500', link: 'pages/office-of-readings.html' },
-    { id: 'midday', key: 'middayPrayer', icon: 'fa-cloud-sun', iconColor: 'text-amber-500', link: 'pages/prayer-hour.html?hour=sext' },
-    { id: 'vespers', key: 'eveningPrayer', icon: 'fa-moon', iconColor: 'text-indigo-500', link: 'pages/prayer-hour.html?hour=vespers' },
     { id: 'readings', key: 'nightPrayer', icon: 'fa-star', iconColor: 'text-blue-500', link: 'pages/compline.html' },
     { id: 'rosary', key: 'holyRosary', icon: 'fa-hands-praying', iconColor: 'text-red-500', link: 'pages/holy-rosary.html' },
     { id: 'sacraments', key: 'stationsOfCross', icon: 'fa-cross', iconColor: 'text-pink-500', link: 'pages/via-cruce.html' },
     { id: 'carmen-page', key: 'carmenPrayer', icon: 'fa-heart', iconColor: 'text-purple-500', link: 'pages/carmen.html' }
 ];
+
+function visiblePrayerMenu(lang) {
+    return PRAYER_MENU.filter(item => item.id !== 'scripture' || lang === 'sw');
+}
 
 function resolvePrayerLink(item) {
     if (item.type === 'hours') {
@@ -382,15 +384,17 @@ function resolvePrayerLink(item) {
 
 // The four Liturgy of the Hours prayers shown in the Daily Prayers card,
 // same ids/links as the Prayers sheet.
-const DAILY_PRAYERS_MENU = PRAYER_MENU.filter(item => ['lauds', 'scripture', 'midday', 'vespers'].includes(item.id));
+const DAILY_PRAYERS_MENU = PRAYER_MENU.filter(item => ['lauds', 'scripture'].includes(item.id));
 
 function renderPrayerMenus() {
     const lang = IPrayI18n.lang();
+    const prayerMenu = visiblePrayerMenu(lang);
+    const dailyPrayersMenu = DAILY_PRAYERS_MENU.filter(item => item.id !== 'scripture' || lang === 'sw');
 
     const dailyPrayersList = document.getElementById('dailyPrayersSheetList');
     if (dailyPrayersList) {
         dailyPrayersList.innerHTML = '';
-        DAILY_PRAYERS_MENU.forEach(item => {
+        dailyPrayersMenu.forEach(item => {
             const label = translations[lang][item.key] || translations.en[item.key];
             const link = resolvePrayerLink(item);
             const a = document.createElement('a');
@@ -410,7 +414,7 @@ function renderPrayerMenus() {
     const sheetList = document.getElementById('prayersSheetList');
     if (sheetList) {
         sheetList.innerHTML = '';
-        PRAYER_MENU.forEach(item => {
+        prayerMenu.forEach(item => {
             const label = translations[lang][item.key] || translations.en[item.key];
             const link = resolvePrayerLink(item);
             const a = document.createElement('a');
@@ -431,7 +435,7 @@ function renderPrayerMenus() {
     const optionsList = document.getElementById('optionsPrayerList');
     if (optionsList) {
         optionsList.innerHTML = '';
-        PRAYER_MENU.forEach(item => {
+        prayerMenu.forEach(item => {
             const label = translations[lang][item.key] || translations.en[item.key];
             const link = resolvePrayerLink(item);
             const a = document.createElement('a');

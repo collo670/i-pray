@@ -35,8 +35,6 @@
     var PRAYER_MENU = [
         { key: 'morningPrayer', label: 'Morning Prayer', icon: 'fa-sun', color: '#eab308', type: 'hours' },
         { key: 'officeOfReadings', label: 'Office of Readings', icon: 'fa-book-open', color: '#f97316', link: 'pages/office-of-readings.html' },
-        { key: 'middayPrayer', label: 'Midday Prayer', icon: 'fa-cloud-sun', color: '#f59e0b', link: 'pages/prayer-hour.html?hour=sext' },
-        { key: 'eveningPrayer', label: 'Evening Prayer', icon: 'fa-moon', color: '#6366f1', link: 'pages/prayer-hour.html?hour=vespers' },
         { key: 'nightPrayer', label: 'Night Prayer', icon: 'fa-star', color: '#3b82f6', link: 'pages/compline.html' },
         { key: 'holyRosary', label: 'Holy Rosary', icon: 'fa-hands-praying', color: '#ef4444', link: 'pages/holy-rosary.html' },
         { key: 'stationsOfCross', label: 'Way of the Cross', icon: 'fa-cross', color: '#ec4899', link: 'pages/via-cruce.html' },
@@ -157,7 +155,10 @@
         overlay.setAttribute('aria-modal', 'true');
         overlay.setAttribute('aria-labelledby', 'ipnPrayersTitle');
 
-        var items = PRAYER_MENU.map(function (item) {
+        var lang = window.IPrayI18n ? window.IPrayI18n.lang() : 'sw';
+        var items = PRAYER_MENU.filter(function (item) {
+            return item.key !== 'officeOfReadings' || lang === 'sw';
+        }).map(function (item) {
             return '<a class="ipn-item" href="' + prayerLink(item) + '">' +
                 '<span class="ipn-item-icon"><i class="fas ' + item.icon + '" style="color:' + item.color + '" aria-hidden="true"></i></span>' +
                 '<span class="ipn-item-label" data-translate="' + item.key + '">' + item.label + '</span>' +

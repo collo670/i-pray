@@ -60,19 +60,6 @@
         .office-content .audioclip audio { width: 100%; max-width: 24rem; }
         .office-content a { color: #3E1517; text-decoration: underline; }
         .dark .office-content a { color: #a78bfa; }
-        #dayBanner .saint-tag {
-            display: inline-block;
-            margin-left: 0.5rem;
-            padding: 0.2rem 0.75rem;
-            border-radius: 9999px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            vertical-align: middle;
-            background: var(--lit-soft, rgba(124, 33, 51, 0.14));
-            color: var(--lit-text, #3E1517);
-        }
         .office-content .sw-citation, .office-content .sw-source, .office-content .citation { font-style: italic; color: #6b7280; margin: 0.4em 0 0.8em; }
         .dark .office-content .sw-citation, .dark .office-content .sw-source, .dark .office-content .citation { color: #9ca3af; }
         .office-content .sw-responsory { margin: 0.75em 0 1.25em; }
@@ -138,14 +125,6 @@
         </header>
 
         <main class="max-w-2xl mx-auto px-5 pb-32 pt-6" role="main">
-            <div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-2 mb-4">
-                <div class="flex-1 hidden sm:block" aria-hidden="true"></div>
-                <div class="inline-flex rounded-full bg-white dark:bg-gray-800 shadow p-1 ml-auto sm:ml-0" role="tablist" aria-label="Choose language / Chagua lugha">
-                    <button id="langEn" class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors" role="tab">ENG</button>
-                    <button id="langSw" class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors" role="tab">SW</button>
-                </div>
-            </div>
-
             <div class="rounded-2xl p-4 bg-white dark:bg-gray-800 shadow-lg mb-6">
                 <div class="flex items-center justify-between gap-2">
                     <button id="prevDay" class="p-3 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-40" aria-label="Previous day">
@@ -166,15 +145,6 @@
                     <button id="todayBtn" class="text-sm font-medium text-purple-600 dark:text-purple-400 hover:underline focus:outline-none hidden">
                         Back to today
                     </button>
-                </div>
-            </div>
-
-            <div id="dayBanner" class="liturgical-card mb-6" data-color="green">
-                <div class="text-center">
-                    <div id="bannerDay" class="text-lg font-bold text-gray-800 dark:text-gray-100">
-                        <span id="bannerDayLabel"></span>
-                        <span id="celebrationTag" class="saint-tag hidden"></span>
-                    </div>
                 </div>
             </div>
 
@@ -257,9 +227,6 @@
             var prevBtn = document.getElementById('prevDay');
             var nextBtn = document.getElementById('nextDay');
             var todayBtn = document.getElementById('todayBtn');
-            var banner = document.getElementById('dayBanner');
-            var bannerDayLabel = document.getElementById('bannerDayLabel');
-            var celebrationTag = document.getElementById('celebrationTag');
             var loadingEl = document.getElementById('hourLoading');
             var unavailableEl = document.getElementById('hourUnavailable');
             var windowNote = document.getElementById('windowNote');
@@ -270,12 +237,8 @@
 
             var urlParams = new URLSearchParams(window.location.search);
             var startAtFirstReading = urlParams.get('start') === 'first-reading';
-            var requestedLang = urlParams.get('lang');
-            // ?lang=sw|en opens the office in that language without changing
-            // the app's setting; otherwise the app's language (js/i18n.js).
-            var lang = requestedLang === 'sw' || requestedLang === 'en' ? requestedLang : IPrayI18n.prayerLang();
-            var langEnBtn = document.getElementById('langEn');
-            var langSwBtn = document.getElementById('langSw');
+            // Ofisi ya Masomo is Swahili-only.
+            var lang = 'sw';
             var SW_DAY_KEYS = ['dominika', 'jumatatu', 'jumanne', 'jumatano', 'alhamisi', 'ijumaa', 'jumamosi'];
             var swWeekCache = {};
 
@@ -328,44 +291,6 @@
                 var ctl = document.querySelector('.prayer-textctl');
                 if (!ctl) return;
                 ctl.style.display = !officeEl.classList.contains('hidden') ? '' : 'none';
-            }
-
-            function applyLangSwitchUI() {
-                [[langEnBtn, 'en'], [langSwBtn, 'sw']].forEach(function (pair) {
-                    var active = lang === pair[1];
-                    pair[0].className = 'px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ' + (active
-                        ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white'
-                        : 'text-gray-600 dark:text-gray-300');
-                    pair[0].setAttribute('aria-selected', String(active));
-                });
-            }
-
-            function setLang(newLang) {
-                if (newLang === lang) return;
-                // Saved and passed to every open page by js/i18n.js, which
-                // calls showLang below.
-                IPrayI18n.set(newLang);
-            }
-
-            function showLang(newLang) {
-                if (newLang === lang) return;
-                lang = newLang;
-                applyLangSwitchUI();
-                applyHourChrome();
-                load(currentDate);
-            }
-
-            function renderBanner(date) {
-                var info = getLiturgicalToday(date, lang);
-                var celebration = getCelebrationForDate(date, lang);
-                bannerDayLabel.textContent = info.dayLabel;
-                banner.setAttribute('data-color', COLOR_MAP[(celebration && celebration.color) || info.color] || 'green');
-                if (celebration) {
-                    celebrationTag.textContent = celebration.rankLabel + ': ' + celebration.name;
-                    celebrationTag.classList.remove('hidden');
-                } else {
-                    celebrationTag.classList.add('hidden');
-                }
             }
 
             // Heading shown above the liturgy, e.g. "Vespers - English", so
@@ -672,7 +597,6 @@
                 prevBtn.disabled = +currentDate <= +minDate;
                 nextBtn.disabled = +currentDate >= +maxDate;
                 todayBtn.classList.toggle('hidden', +currentDate === +today);
-                renderBanner(currentDate);
 
                 var url = 'https://universalis.com/' + stampOf(currentDate) + '/' + HOURS[hourKey].page + '.htm';
                 externalLink.href = url;
@@ -701,9 +625,6 @@
             }
 
 
-            langEnBtn.addEventListener('click', function () { setLang('en'); });
-            langSwBtn.addEventListener('click', function () { setLang('sw'); });
-            IPrayI18n.onChange(function () { showLang(IPrayI18n.prayerLang()); });
             prevBtn.addEventListener('click', function () { load(addDays(currentDate, -1)); });
             nextBtn.addEventListener('click', function () { load(addDays(currentDate, 1)); });
             todayBtn.addEventListener('click', function () { load(today); });
@@ -716,7 +637,6 @@
             });
 
             applyHourChrome();
-            applyLangSwitchUI();
             load(today);
 
             document.addEventListener('DOMContentLoaded', updateTextCtlVisibility);
