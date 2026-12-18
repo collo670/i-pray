@@ -42,12 +42,14 @@
         '    align-items: center;' +
         '    justify-content: center;' +
         '    gap: 1.25rem;' +
-        '    background: #152927;' +
+        '    background: rgba(255, 255, 255, 0.95);' +
+        '    -webkit-backdrop-filter: blur(6px);' +
+        '    backdrop-filter: blur(6px);' +
         '    opacity: 1;' +
         '    transition: opacity 0.2s ease;' +
         '}' +
         'html.dark .logo-loader {' +
-        '    background: #111827;' +
+        '    background: rgba(17, 24, 39, 0.95);' +
         '}' +
         '.logo-loader.logo-loader-hidden {' +
         '    opacity: 0;' +
